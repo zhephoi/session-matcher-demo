@@ -93,12 +93,80 @@
       border-color: rgba(0, 210, 255, 0.78) !important;
       box-shadow: 0 0 30px rgba(0, 210, 255, 0.25), inset 0 0 14px rgba(0, 210, 255, 0.08);
     }
+
+    /* Live Interactive RTP Ticker Marquee (carsoldfor.com style) */
+    @keyframes rtpTickerScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: rtpTickerScroll 115s linear infinite;
+    }
+    .ticker-wrapper:hover .ticker-track,
+    .ticker-wrapper.is-paused .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes slotFlash {
+      0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.85); border-color: #00D2FF; }
+      100% { box-shadow: 0 0 0 14px rgba(0, 210, 255, 0); }
+    }
+    .slot-flash-anim {
+      animation: slotFlash 0.75s ease-out;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-neon-blue selection:text-obsidian-950 pb-16">
 
+  <!-- LIVE INTERACTIVE RTP TICKER BAR (carsoldfor.com inspired) -->
+  <div id="liveTickerBar" class="ticker-wrapper sticky top-0 z-50 h-10 bg-obsidian-950 border-b border-white/10 flex items-center select-none overflow-hidden">
+    <!-- Left Fixed Label & Mode Toggle -->
+    <div class="shrink-0 h-full px-2.5 sm:px-3.5 bg-obsidian-950 border-r border-white/10 flex items-center gap-2 z-10 shadow-[8px_0_16px_rgba(4,6,11,0.95)]">
+      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-obsidian-800 border border-white/15 font-mono text-[10px] sm:text-[11px] font-extrabold tracking-wider text-white">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        LIVE RTP
+      </span>
+      <button
+        type="button"
+        id="tickerModeToggle"
+        class="hidden sm:inline-block font-mono text-[10px] font-bold tracking-wider text-slate-400 hover:text-neon-blue transition uppercase"
+        title="Toggle badge between Volatility Tier and House Edge %"
+      >
+        VOLATILITY
+      </button>
+    </div>
+
+    <!-- Continuous Horizontal Marquee Track -->
+    <div class="flex-1 overflow-hidden h-full flex items-center relative">
+      <div id="rtpTickerTrack" class="ticker-track items-center">
+        <!-- Populated dynamically with duplicated 68-game items for seamless infinite scroll -->
+      </div>
+    </div>
+
+    <!-- Right Fixed Pause/Play Button (matching screenshot "||" toggle) -->
+    <div class="shrink-0 h-full px-2.5 bg-obsidian-950 border-l border-white/10 flex items-center z-10 shadow-[-8px_0_16px_rgba(4,6,11,0.95)]">
+      <button
+        type="button"
+        id="tickerPauseBtn"
+        aria-label="Pause or resume live RTP ticker"
+        title="Pause / Resume Ticker"
+        class="w-7 h-7 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 hover:border-neon-blue/50 flex items-center justify-center text-neon-blue transition active:scale-95"
+      >
+        <svg id="tickerPauseIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+        <svg id="tickerPlayIcon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
   <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/90 backdrop-blur-xl">
+  <header class="sticky top-10 z-40 border-b border-white/10 bg-obsidian-950/90 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <!-- Chips.gg Brand Emblem -->
@@ -433,79 +501,79 @@
     const RAW_GAMES = [
       // --- CHIPS ORIGINALS (12 Games) ---
       { id: "chips-dice", slug: "/games/originals/dice", name: "Dice", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "9,900x", note: "Adjustable roll-over/under probability with a flat 1.00% house edge." },
-      { id: "chips-limbo", slug: "/games/originals/limbo", name: "Limbo", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000,000x", note: "Custom target multiplier hunting with 99.00% provably fair RTP." },
+      { id: "chips-limbo", slug: "/games/originals/limbo", name: "Limbo", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "1,000,000x", note: "Custom target multiplier hunting with 99.00% provably fair RTP." },
       { id: "chips-mines", slug: "/games/originals/mines", name: "Mines", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "5,000,000x", note: "5x5 grid with 1–24 mines allowing granular risk control at 1% edge." },
-      { id: "chips-plinko", slug: "/games/originals/plinko", name: "Plinko", provider: "Chips Originals", rtp: 99.00, volatility: "High", maxWin: "1,000x", note: "16-row High-Risk pin pyramid targeting 1,000x edge pockets at 99% RTP." },
-      { id: "chips-crash", slug: "/games/originals/crash", name: "Crash", provider: "Chips Originals", rtp: 99.00, volatility: "High", maxWin: "1,000,000x", note: "Exponential multiplier curve with auto-cashout discipline and 1% edge." },
+      { id: "chips-plinko", slug: "/games/originals/plinko", name: "Plinko", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000x", note: "16-row pin pyramid with adjustable Low/Medium/High risk pockets at 99% RTP." },
+      { id: "chips-crash", slug: "/games/originals/crash", name: "Crash", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000,000x", note: "Exponential multiplier curve with auto-cashout discipline and 1% edge." },
       { id: "chips-keno", slug: "/games/originals/keno", name: "Keno", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000x", note: "40-number draw board with configurable risk modes and 99.00% return." },
-      { id: "chips-hilo", slug: "/games/originals/hilo", name: "Hilo", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "10,000x", note: "Sequential higher/lower card streak with low-variance early cashouts." },
+      { id: "chips-hilo", slug: "/games/originals/hilo", name: "HiLo", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "10,000x", note: "Sequential higher/lower card streak with low-variance early cashouts." },
       { id: "chips-wheel", slug: "/games/originals/wheel", name: "Wheel", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "49.50x", note: "Multi-segment wheel offering balanced hit rates and 1.00% house edge." },
+      { id: "chips-tower", slug: "/games/originals/tower", name: "Tower", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "12,000x", note: "Step-by-step multiplier climb with instant cashout after every safe tile." },
       { id: "chips-diamonds", slug: "/games/originals/diamonds", name: "Diamonds", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "50x", note: "5-gem poker-hand paytable with smooth low variance & 99% RTP." },
       { id: "chips-blackjack", slug: "/games/originals/blackjack", name: "Blackjack", provider: "Chips Originals", rtp: 99.50, volatility: "Low", maxWin: "2.5x", note: "Ultra-lean 0.50% house edge staple for bankroll preservation & wager volume." },
-      { id: "chips-twentyone", slug: "/games/originals/twenty-one", name: "Twenty One", provider: "Chips Originals", rtp: 99.20, volatility: "Low", maxWin: "5x", note: "Fast-paced 21 card variant delivering 99.20% RTP and low drawdown." },
       { id: "chips-roulette", slug: "/games/originals/roulette", name: "Roulette", provider: "Chips Originals", rtp: 97.30, volatility: "Low", maxWin: "36x", note: "Single-zero European layout (2.70% house edge) with even-money coverage." },
 
       // --- PRAGMATIC PLAY (22 Games) ---
       { id: "prag-gates", slug: "/games/pragmatic-play/gates-of-olympus", name: "Gates of Olympus", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Pay-anywhere tumbles with cumulative multiplier orbs up to 500x." },
-      { id: "prag-sweet", slug: "/games/pragmatic-play/sweet-bonanza", name: "Sweet Bonanza", provider: "Pragmatic Play", rtp: 96.48, volatility: "High", maxWin: "21,100x", note: "Scatter-pay tumbles with 100x rainbow multiplier bombs in free spins." },
+      { id: "prag-sweet", slug: "/games/pragmatic-play/sweet-bonanza", name: "Sweet Bonanza", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "21,100x", note: "Scatter-pay tumbles with 100x rainbow multiplier bombs in free spins." },
       { id: "prag-sugar", slug: "/games/pragmatic-play/sugar-rush", name: "Sugar Rush", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Cluster grid where persistent spot multipliers double up to 128x." },
-      { id: "prag-sugar-xmas", slug: "/games/pragmatic-play/sugar-rush-xmas", name: "Sugar Rush Xmas", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Festive cluster-pays grid with sticky doubling spot multipliers." },
+      { id: "prag-sugar1000", slug: "/games/pragmatic-play/sugar-rush-1000", name: "Sugar Rush 1000", provider: "Pragmatic Play", rtp: 96.53, volatility: "Extreme", maxWin: "25,000x", note: "Upgraded spot multipliers scaling all the way to 1,024x." },
+      { id: "prag-gates1000", slug: "/games/pragmatic-play/gates-of-olympus-1000", name: "Gates of Olympus 1000", provider: "Pragmatic Play", rtp: 96.50, volatility: "Extreme", maxWin: "15,000x", note: "Upgraded 1,000x Zeus orbs and 3x higher max-win ceiling." },
+      { id: "prag-sweet1000", slug: "/games/pragmatic-play/sweet-bonanza-1000", name: "Sweet Bonanza 1000", provider: "Pragmatic Play", rtp: 96.53, volatility: "Extreme", maxWin: "25,000x", note: "Supercharged 1,000x multiplier bombs with extreme bonus spike potential." },
       { id: "prag-doghouse", slug: "/games/pragmatic-play/the-dog-house", name: "The Dog House", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "6,750x", note: "20-line classic with sticky 2x & 3x wild multipliers on reels 2–4." },
       { id: "prag-doghouse-mw", slug: "/games/pragmatic-play/the-dog-house-megaways", name: "The Dog House Megaways", provider: "Pragmatic Play", rtp: 96.55, volatility: "High", maxWin: "12,305x", note: "Up to 117,649 ways with choice of Sticky Wilds or Raining Wilds." },
       { id: "prag-bigbass", slug: "/games/pragmatic-play/big-bass-bonanza", name: "Big Bass Bonanza", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "2,100x", note: "Fisherman money-collect trail scaling up to 10x on the 3rd retrigger." },
       { id: "prag-bigbass-splash", slug: "/games/pragmatic-play/big-bass-splash", name: "Big Bass Splash", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "5,000x", note: "Pre-bonus modifiers with extra fishermen, dynamite, and level-2 starts." },
+      { id: "prag-bigbass-amazon", slug: "/games/pragmatic-play/big-bass-amazon-xtreme", name: "Big Bass Amazon Xtreme", provider: "Pragmatic Play", rtp: 96.07, volatility: "Extreme", maxWin: "10,000x", note: "Pick-and-click modifiers and up to 50x fisherman multipliers." },
       { id: "prag-starlight", slug: "/games/pragmatic-play/starlight-princess", name: "Starlight Princess", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "High-tempo scatter-pay tumbles with global free-spin multiplier meter." },
+      { id: "prag-starlight1000", slug: "/games/pragmatic-play/starlight-princess-1000", name: "Starlight Princess 1000", provider: "Pragmatic Play", rtp: 96.50, volatility: "Extreme", maxWin: "15,000x", note: "1,000x heart multiplier orbs powering extreme free-spin combos." },
       { id: "prag-zeushades", slug: "/games/pragmatic-play/zeus-vs-hades-gods-of-war", name: "Zeus vs Hades - Gods of War", provider: "Pragmatic Play", rtp: 96.07, volatility: "Extreme", maxWin: "15,000x", note: "Dual Olympus/Hades volatility modes with expanding multiplier duel wilds." },
       { id: "prag-fruitparty", slug: "/games/pragmatic-play/fruit-party", name: "Fruit Party", provider: "Pragmatic Play", rtp: 96.47, volatility: "High", maxWin: "5,000x", note: "7x7 cluster tumbles where random 2x/4x multipliers combine up to 256x." },
       { id: "prag-madame-mw", slug: "/games/pragmatic-play/madame-destiny-megaways", name: "Madame Destiny Megaways", provider: "Pragmatic Play", rtp: 96.56, volatility: "High", maxWin: "5,000x", note: "Multiplier wheel before free spins paired with 2x wild multipliers." },
       { id: "prag-wildwest", slug: "/games/pragmatic-play/wild-west-gold", name: "Wild West Gold", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "10,000x", note: "Sticky 2x–5x wilds with frequent sheriff-badge free spin retriggers." },
-      { id: "prag-buffaloking-mw", slug: "/games/pragmatic-play/buffalo-king-megaways", name: "Buffalo King Megaways", provider: "Pragmatic Play", rtp: 96.52, volatility: "High", maxWin: "5,000x", note: "200,704 Megaways with multiplying wild combos during free spins." },
       { id: "prag-gemsbonanza", slug: "/games/pragmatic-play/gems-bonanza", name: "Gems Bonanza", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "10,000x", note: "8x8 cluster grid with 5 spin modifiers and 5-level Gold Fever progressive." },
       { id: "prag-wolfgold", slug: "/games/pragmatic-play/wolf-gold", name: "Wolf Gold", provider: "Pragmatic Play", rtp: 96.01, volatility: "Medium", maxWin: "2,500x", note: "Steady medium-variance Money Respin & 3x3 Giant Symbol free spins." },
+      { id: "prag-scarabqueen", slug: "/games/pragmatic-play/john-hunter-tomb-of-the-scarab-queen", name: "John Hunter and the Tomb of the Scarab Queen", provider: "Pragmatic Play", rtp: 96.50, volatility: "Medium", maxWin: "10,500x", note: "Medium-variance money collect mechanics with Extra Credit & Multiply symbols." },
+      { id: "prag-greatrhino-mw", slug: "/games/pragmatic-play/great-rhino-megaways", name: "Great Rhino Megaways", provider: "Pragmatic Play", rtp: 96.58, volatility: "High", maxWin: "20,000x", note: "200,704 Megaways with progressive tumble multipliers in free spins." },
       { id: "prag-santas-wonderland", slug: "/games/pragmatic-play/santas-wonderland", name: "Santas Wonderland", provider: "Pragmatic Play", rtp: 96.23, volatility: "High", maxWin: "7,500x", note: "Snowflake grid modifiers feeding into Midnight Riches multiplier levels." },
-      { id: "prag-santas-gifts", slug: "/games/pragmatic-play/santas-great-gifts", name: "Santas Great Gifts", provider: "Pragmatic Play", rtp: 96.25, volatility: "High", maxWin: "5,000x", note: "4-tier progressive multiplier gift orbs up to 100x in free spins." },
-      { id: "prag-sweet1000", slug: "/games/pragmatic-play/sweet-bonanza-1000", name: "Sweet Bonanza 1000", provider: "Pragmatic Play", rtp: 96.53, volatility: "Extreme", maxWin: "25,000x", note: "Supercharged 1,000x multiplier bombs with extreme bonus spike potential." },
-      { id: "prag-gates1000", slug: "/games/pragmatic-play/gates-of-olympus-1000", name: "Gates of Olympus 1000", provider: "Pragmatic Play", rtp: 96.50, volatility: "Extreme", maxWin: "15,000x", note: "Upgraded 1,000x Zeus orbs and 3x higher max-win ceiling." },
-      { id: "prag-cleocatra", slug: "/games/pragmatic-play/cleocatra", name: "Cleocatra", provider: "Pragmatic Play", rtp: 96.20, volatility: "High", maxWin: "5,000x", note: "Sticky multiplier wilds on reels 2–5 plus full-stack reel-1 respins." },
-      { id: "prag-floatingdragon", slug: "/games/pragmatic-play/floating-dragon", name: "Floating Dragon", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "5,000x", note: "Hold & Spin diamond coins combined with princess fish-collect trail." },
 
       // --- HACKSAW GAMING (18 Games) ---
-      { id: "hack-wanted", slug: "/games/hacksaw-gaming/wanted-dead-or-a-wild", name: "Wanted Dead or a Wild", provider: "Hacksaw Gaming", rtp: 96.38, volatility: "High", maxWin: "12,500x", note: "Iconic VS expanding wild multipliers up to 100x & Duel at Dawn." },
+      { id: "hack-wanted", slug: "/games/hacksaw-gaming/wanted-dead-or-a-wild", name: "Wanted Dead or a Wild", provider: "Hacksaw Gaming", rtp: 96.38, volatility: "Extreme", maxWin: "12,500x", note: "Iconic VS expanding wild multipliers up to 100x & Duel at Dawn." },
       { id: "hack-lebandit", slug: "/games/hacksaw-gaming/le-bandit", name: "Le Bandit", provider: "Hacksaw Gaming", rtp: 96.34, volatility: "Medium", maxWin: "10,000x", note: "Golden Squares coin reveal with forgiving medium-variance hit frequency." },
       { id: "hack-lepharaoh", slug: "/games/hacksaw-gaming/le-pharaoh", name: "Le Pharaoh", provider: "Hacksaw Gaming", rtp: 96.18, volatility: "Medium", maxWin: "15,000x", note: "Sticky Re-Drops and Clover multipliers with balanced session pacing." },
-      { id: "hack-lecowboy", slug: "/games/hacksaw-gaming/le-cowboy", name: "Le Cowboy", provider: "Hacksaw Gaming", rtp: 96.26, volatility: "Medium", maxWin: "12,500x", note: "Smokey the Raccoon frontier cash-collect & multiplier squares." },
-      { id: "hack-leking", slug: "/games/hacksaw-gaming/le-king", name: "Le King", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "Medium", maxWin: "15,000x", note: "Royal Golden Squares & multi-tier Clover boosters with steady base hits." },
-      { id: "hack-lezeus", slug: "/games/hacksaw-gaming/le-zeus", name: "Le Zeus", provider: "Hacksaw Gaming", rtp: 96.28, volatility: "Medium", maxWin: "15,000x", note: "Lightning-charged Golden Squares and persistent multiplier pot collects." },
-      { id: "hack-chaoscrew", slug: "/games/hacksaw-gaming/chaos-crew", name: "Chaos Crew", provider: "Hacksaw Gaming", rtp: 96.30, volatility: "High", maxWin: "10,000x", note: "Cranky Cat & Sketchy Skull reel-multiplier bonus round." },
+      { id: "hack-leviking", slug: "/games/hacksaw-gaming/le-viking", name: "Le Viking", provider: "Hacksaw Gaming", rtp: 96.32, volatility: "Medium", maxWin: "10,000x", note: "Raid Spins, Berserk multipliers & medium-variance grid cascades." },
+      { id: "hack-ripcity", slug: "/games/hacksaw-gaming/rip-city", name: "RIP City", provider: "Hacksaw Gaming", rtp: 96.22, volatility: "High", maxWin: "12,500x", note: "Expanding Ro$$ Cat wilds up to 200x with crisp 5-reel variance." },
+      { id: "hack-chaoscrew", slug: "/games/hacksaw-gaming/chaos-crew", name: "Chaos Crew", provider: "Hacksaw Gaming", rtp: 96.30, volatility: "Extreme", maxWin: "10,000x", note: "Cranky Cat & Sketchy Skull reel-multiplier bonus round." },
       { id: "hack-chaoscrew2", slug: "/games/hacksaw-gaming/chaos-crew-2", name: "Chaos Crew 2", provider: "Hacksaw Gaming", rtp: 96.27, volatility: "Extreme", maxWin: "20,000x", note: "Super Best of Bonus & Epic Drop high-variance multiplier chaos." },
-      { id: "hack-ripcity", slug: "/games/hacksaw-gaming/rip-city", name: "RIP City", provider: "Hacksaw Gaming", rtp: 96.22, volatility: "Medium", maxWin: "12,500x", note: "Expanding Ro$$ Cat wilds up to 200x with accessible 5-reel variance." },
       { id: "hack-dorkunit", slug: "/games/hacksaw-gaming/dork-unit", name: "Dork Unit", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "Medium", maxWin: "10,000x", note: "Gift Box multipliers and Tiny Timmy sticky wild reels." },
-      { id: "hack-anubis", slug: "/games/hacksaw-gaming/hand-of-anubis", name: "Hand of Anubis", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "High", maxWin: "10,000x", note: "Soul Orbs & Judgment bonus with sharp multiplier scaling." },
+      { id: "hack-anubis", slug: "/games/hacksaw-gaming/hand-of-anubis", name: "Hand of Anubis", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "Extreme", maxWin: "10,000x", note: "Soul Orbs & Judgment bonus with sharp multiplier scaling." },
+      { id: "hack-gladiator", slug: "/games/hacksaw-gaming/gladiator-legends", name: "Gladiator Legends", provider: "Hacksaw Gaming", rtp: 96.31, volatility: "Extreme", maxWin: "10,000x", note: "VS Duel reels & Champions of the Arena multiplier progression." },
       { id: "hack-stackem", slug: "/games/hacksaw-gaming/stack-em", name: "Stack 'Em", provider: "Hacksaw Gaming", rtp: 96.20, volatility: "High", maxWin: "10,000x", note: "Stacked reel multipliers in classic Canny the Can cluster format." },
-      { id: "hack-gladiator", slug: "/games/hacksaw-gaming/gladiator-legends", name: "Gladiator Legends", provider: "Hacksaw Gaming", rtp: 96.31, volatility: "High", maxWin: "10,000x", note: "VS Duel reels & Champions of the Arena multiplier progression." },
-      { id: "hack-666", slug: "/games/hacksaw-gaming/sixsixsix", name: "SixSixSix", provider: "Hacksaw Gaming", rtp: 96.15, volatility: "High", maxWin: "16,666x", note: "Wicked Wheels & gamble wheel ladder with sharp bonus swings." },
-      { id: "hack-slayers", slug: "/games/hacksaw-gaming/slayers-inc", name: "Slayers Inc", provider: "Hacksaw Gaming", rtp: 96.28, volatility: "High", maxWin: "15,000x", note: "Cyberpunk Slayer Duel wild reels reaching up to 500x." },
-      { id: "hack-beamboys", slug: "/games/hacksaw-gaming/beam-boys", name: "Beam Boys", provider: "Hacksaw Gaming", rtp: 96.35, volatility: "Medium", maxWin: "12,500x", note: "Switchable Normal/Extreme laser-cat wild rows with 96.35% RTP." },
-      { id: "hack-xmasdrop", slug: "/games/hacksaw-gaming/xmas-drop", name: "Xmas Drop", provider: "Hacksaw Gaming", rtp: 96.22, volatility: "Medium", maxWin: "12,500x", note: "Expanding Wild Santa & Gift multiplier drops with medium variance." },
+      { id: "hack-fist", slug: "/games/hacksaw-gaming/fist-of-destruction", name: "Fist of Destruction", provider: "Hacksaw Gaming", rtp: 96.30, volatility: "High", maxWin: "10,000x", note: "Red vs Blue Fighter reels punching expanding multipliers across the grid." },
+      { id: "hack-zezeus", slug: "/games/hacksaw-gaming/ze-zeus", name: "Ze Zeus", provider: "Hacksaw Gaming", rtp: 96.34, volatility: "Medium", maxWin: "10,000x", note: "Hand of Zeus Golden Squares & medium-variance coin reveals." },
+      { id: "hack-slayers", slug: "/games/hacksaw-gaming/slayers-inc", name: "Slayers Inc", provider: "Hacksaw Gaming", rtp: 96.28, volatility: "Extreme", maxWin: "15,000x", note: "Cyberpunk Slayer Duel wild reels reaching up to 500x." },
+      { id: "hack-666", slug: "/games/hacksaw-gaming/sixsixsix", name: "SixSixSix", provider: "Hacksaw Gaming", rtp: 96.15, volatility: "Extreme", maxWin: "16,666x", note: "Wicked Wheels & gamble wheel ladder with sharp bonus swings." },
       { id: "hack-dropem", slug: "/games/hacksaw-gaming/drop-em", name: "Drop 'Em", provider: "Hacksaw Gaming", rtp: 96.21, volatility: "High", maxWin: "10,000x", note: "Drop-symbol reel wipes with curated symbol pools in free spins." },
+      { id: "hack-itero", slug: "/games/hacksaw-gaming/itero", name: "Itero", provider: "Hacksaw Gaming", rtp: 96.18, volatility: "Extreme", maxWin: "10,000x", note: "EchoSpins repeating win mechanics with accumulating global multipliers." },
+      { id: "hack-cursedseas", slug: "/games/hacksaw-gaming/cursed-seas", name: "Cursed Seas", provider: "Hacksaw Gaming", rtp: 96.22, volatility: "High", maxWin: "12,500x", note: "Cursed Chests expanding multiplier zones up to 200x across reels." },
 
       // --- NOLIMIT CITY (16 Games) ---
       { id: "nlc-mental", slug: "/games/nolimit-city/mental", name: "Mental", provider: "Nolimit City", rtp: 96.08, volatility: "Extreme", maxWin: "66,666x", note: "Fire Frames, xSplit & Mental Transform signature extreme variance." },
       { id: "nlc-sanquentin", slug: "/games/nolimit-city/san-quentin-xways", name: "San Quentin xWays", provider: "Nolimit City", rtp: 96.03, volatility: "Extreme", maxWin: "150,000x", note: "Lockdown Spins with Jumping Wilds & top/bottom Enhancer Cells." },
+      { id: "nlc-sanquentin2", slug: "/games/nolimit-city/san-quentin-2-death-row", name: "San Quentin 2: Death Row", provider: "Nolimit City", rtp: 96.13, volatility: "Extreme", maxWin: "200,000x", note: "Green Mile Spins with up to 5 Jumping Wilds & 200,000x ceiling." },
       { id: "nlc-tombstone", slug: "/games/nolimit-city/tombstone-rip", name: "Tombstone RIP", provider: "Nolimit City", rtp: 96.08, volatility: "Extreme", maxWin: "300,000x", note: "Ultra-high tail risk Boothill Free Spins with 300,000x cap." },
       { id: "nlc-firehole", slug: "/games/nolimit-city/fire-in-the-hole-xbomb", name: "Fire in the Hole xBomb", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "60,000x", note: "Collapsing Mine grid with Lucky Wagon Spins coin collectors." },
       { id: "nlc-firehole2", slug: "/games/nolimit-city/fire-in-the-hole-2", name: "Fire in the Hole 2", provider: "Nolimit City", rtp: 96.07, volatility: "Extreme", maxWin: "65,000x", note: "Upgraded xHole, xBomb & persistent dwarf modifiers." },
       { id: "nlc-deadwood", slug: "/games/nolimit-city/deadwood", name: "Deadwood", provider: "Nolimit City", rtp: 96.03, volatility: "Extreme", maxWin: "13,950x", note: "Shoot Out Free Spins combining Hunter xNudge wilds & symbol wipes." },
+      { id: "nlc-deadwoodrip", slug: "/games/nolimit-city/deadwood-rip", name: "Deadwood RIP", provider: "Nolimit City", rtp: 96.09, volatility: "Extreme", maxWin: "100,000x", note: "Redemption & Salvation spins with Quick Draw & xRIP volatility." },
+      { id: "nlc-folsom", slug: "/games/nolimit-city/folsom-prison", name: "Folsom Prison", provider: "Nolimit City", rtp: 96.07, volatility: "Extreme", maxWin: "75,000x", note: "Walk The Line & The Chair spins with Cockroach nest multipliers." },
       { id: "nlc-punkrocker", slug: "/games/nolimit-city/punk-rocker", name: "Punk Rocker", provider: "Nolimit City", rtp: 96.01, volatility: "High", maxWin: "15,072x", note: "Anarchy & Civil War Free Spins with Molotov Jumping Wilds." },
       { id: "nlc-punkrocker2", slug: "/games/nolimit-city/punk-rocker-2", name: "Punk Rocker 2", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "30,144x", note: "Disorder Spins with Burning Jumping Wild multipliers & xWays." },
       { id: "nlc-xwayshoarder", slug: "/games/nolimit-city/xways-hoarder-xsplit", name: "xWays Hoarder xSplit", provider: "Nolimit City", rtp: 96.14, volatility: "Extreme", maxWin: "11,030x", note: "Wasteland Bunker Raid spins stripping low symbols into xWays stacks." },
-      { id: "nlc-elpaso", slug: "/games/nolimit-city/el-paso-gunfight-xnudge", name: "El Paso Gunfight xNudge", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "44,440x", note: "Switchable High/Extreme saloon stances & Drunken Gundfiguth&r spins." },
-      { id: "nlc-folsom", slug: "/games/nolimit-city/folsom-prison", name: "Folsom Prison", provider: "Nolimit City", rtp: 96.07, volatility: "High", maxWin: "75,000x", note: "Walk The Line & The Chair spins with Cockroach nest multipliers." },
-      { id: "nlc-karen", slug: "/games/nolimit-city/karen-maneater", name: "Karen Maneater", provider: "Nolimit City", rtp: 96.00, volatility: "Extreme", maxWin: "11,757x", note: "xWays & Infectious xWays diner grid with Bonus Meal upgrades." },
-      { id: "nlc-serial", slug: "/games/nolimit-city/serial", name: "Serial", provider: "Nolimit City", rtp: 96.07, volatility: "Extreme", maxWin: "74,800x", note: "The Search & The Kill spins with xBizarre multiplier ladder." },
+      { id: "nlc-dasxboot", slug: "/games/nolimit-city/das-xboot", name: "Das xBoot", provider: "Nolimit City", rtp: 96.05, volatility: "Extreme", maxWin: "55,200x", note: "Silent Hunter & Wolf Pack Torpedo xWays submarine reels." },
       { id: "nlc-kenneth", slug: "/games/nolimit-city/kenneth-must-die", name: "Kenneth Must Die", provider: "Nolimit City", rtp: 96.04, volatility: "Extreme", maxWin: "69,000x", note: "xHole & Beefy Spins delivering ultra-spiky bonus potential." },
-      { id: "nlc-loner", slug: "/games/nolimit-city/loner", name: "Loner", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "14,999x", note: "CRT Monitor modifiers, Pin the Win & Shoot Shoot Duck bonus." },
-      { id: "nlc-dasxboot", slug: "/games/nolimit-city/das-xboot", name: "Das xBoot", provider: "Nolimit City", rtp: 96.05, volatility: "High", maxWin: "55,200x", note: "Silent Hunter & Wolf Pack Torpedo xWays submarine reels." }
+      { id: "nlc-bricksnake", slug: "/games/nolimit-city/brick-snake-2000", name: "Brick Snake 2000", provider: "Nolimit City", rtp: 96.03, volatility: "Extreme", maxWin: "8,110x", note: "Retro Nokia snake collector grid with Snek Spins & God Mode." },
+      { id: "nlc-eastcoast", slug: "/games/nolimit-city/east-coast-vs-west-coast", name: "East Coast vs West Coast", provider: "Nolimit City", rtp: 96.04, volatility: "Extreme", maxWin: "30,618x", note: "Drive-By Respins & Coast-to-Coast enhancer combinations." }
     ];
 
     // Hydrate every game with exact calculated House Edge
@@ -542,30 +610,33 @@
         {
           id: "preserve",
           label: "Preserve Balance",
-          sub: "Low drawdown & longevity",
-          weights: { rtp: 0.38, runwayVol: 0.30, goalVol: 0.32 },
-          volAffinity: { Low: 100, Medium: 76, High: 28, Extreme: 8 }
+          sub: "Maximize spin longevity",
+          weights: { rtp: 0.42, runwayVol: 0.34, goalVol: 0.24 },
+          volAffinity: { Low: 98, Medium: 84, High: 36, Extreme: 10 }
         },
         {
           id: "hunt",
           label: "High-Multiplier Hunt",
-          sub: "500x–50,000x+ upside",
-          weights: { rtp: 0.16, runwayVol: 0.34, goalVol: 0.50 },
-          volAffinity: { Low: 14, Medium: 52, High: 88, Extreme: 100 }
+          sub: "Chase 1,000x–100,000x+ hits",
+          weights: { rtp: 0.18, runwayVol: 0.34, goalVol: 0.48 },
+          volAffinity: { Low: 14, Medium: 54, High: 88, Extreme: 100 }
         }
       ],
-      betSizes: [0.20, 0.50, 1.00, 2.00, 5.00, 10.00]
+      betSizes: [0.20, 0.50, 1.00, 2.50, 5.00, 10.00]
     };
 
     const state = {
-      selectedIds: ["chips-limbo", "hack-wanted", "nlc-mental"],
+      selectedIds: ["chips-limbo", "prag-gates", "nlc-mental"],
       openDropdownSlot: null,
       searchQueries: ["", "", ""],
       runway: "50to150",
       trend: "neutral",
       goal: "hunt",
       betSize: 1.00,
-      isCustomBet: false
+      isCustomBet: false,
+      tickerPaused: false,
+      tickerBadgeMode: "volatility", // "volatility" | "edge"
+      nextTickerSlotIdx: 0
     };
 
     /**
@@ -748,7 +819,7 @@
         );
 
         return `
-          <div class="glass-card rounded-2xl p-4 sm:p-5 relative transition-all ${isOpen ? 'ring-2 ring-neon-blue/65 z-30' : 'hover:border-white/20 z-10'}">
+          <div data-slot-card="${idx}" class="glass-card rounded-2xl p-4 sm:p-5 relative transition-all ${isOpen ? 'ring-2 ring-neon-blue/65 z-30' : 'hover:border-white/20 z-10'}">
             <!-- Slot Header -->
             <div class="flex items-center justify-between gap-2 mb-3">
               <div class="flex items-center gap-2">
@@ -1132,6 +1203,75 @@
 
     /**
      * ============================================================================
+     * 5B. LIVE INTERACTIVE RTP TICKER RENDERER (carsoldfor.com style)
+     * ============================================================================
+     */
+    function getTickerBadgeStyle(vol) {
+      switch (vol) {
+        case "Low":
+          return "bg-emerald-500/20 text-emerald-300 border-emerald-400/35";
+        case "Medium":
+          return "bg-cyan-500/20 text-cyan-300 border-cyan-400/35";
+        case "High":
+          return "bg-amber-500/20 text-amber-300 border-amber-400/35";
+        case "Extreme":
+          return "bg-rose-500/20 text-rose-300 border-rose-400/35";
+        default:
+          return "bg-slate-500/20 text-slate-300 border-slate-400/35";
+      }
+    }
+
+    function renderLiveRtpTicker() {
+      const track = document.getElementById("rtpTickerTrack");
+      if (!track) return;
+
+      // Interleave Originals and major slots so the ticker displays high-contrast RTP swings immediately
+      const originals = GAME_CATALOG.filter(g => g.provider === "Chips Originals");
+      const slots = GAME_CATALOG.filter(g => g.provider !== "Chips Originals");
+      const mixed = [];
+      const maxLen = Math.max(originals.length, slots.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (originals[i]) mixed.push(originals[i]);
+        if (slots[i * 2]) mixed.push(slots[i * 2]);
+        if (slots[i * 2 + 1]) mixed.push(slots[i * 2 + 1]);
+        if (slots[i * 2 + 2]) mixed.push(slots[i * 2 + 2]);
+        if (slots[i * 2 + 3]) mixed.push(slots[i * 2 + 3]);
+      }
+      // Deduplicate while preserving full 68-game coverage
+      const orderedGames = Array.from(new Set([...mixed, ...GAME_CATALOG]));
+
+      const renderItems = (list) => list.map(g => {
+        const isSelected = state.selectedIds.includes(g.id);
+        const badgeText = state.tickerBadgeMode === "edge"
+          ? `${g.houseEdge.toFixed(1)}% EDGE`
+          : g.volatility.toUpperCase();
+
+        return `
+          <button
+            type="button"
+            data-ticker-game-id="${g.id}"
+            title="Click to load ${g.name} (${g.rtp.toFixed(2)}% RTP) into Slot ${['A','B','C'][state.nextTickerSlotIdx]}"
+            class="h-10 px-3.5 border-r border-white/[0.07] hover:bg-white/[0.04] transition-colors flex items-center gap-2 shrink-0 group cursor-pointer ${isSelected ? 'bg-neon-blue/[0.08]' : ''}"
+          >
+            <span class="px-2 py-0.5 rounded-md bg-obsidian-850 border ${isSelected ? 'border-neon-blue/60 text-neon-blue' : 'border-white/10 text-sky-300 group-hover:border-neon-blue/40'} font-mono text-[11px] font-bold tracking-tight uppercase">
+              ${g.name}
+            </span>
+            <span class="font-mono text-xs font-extrabold text-white">
+              ${g.rtp.toFixed(2)}%
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${getTickerBadgeStyle(g.volatility)}">
+              ${badgeText}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      // Duplicate array twice for seamless -50% CSS translate3d loop
+      track.innerHTML = renderItems(orderedGames) + renderItems(orderedGames);
+    }
+
+    /**
+     * ============================================================================
      * 6. 68-GAME CATALOG MODAL & DEEP-LINK PREVIEW MODAL
      * ============================================================================
      */
@@ -1226,6 +1366,7 @@
       renderSlots();
       renderProfiler();
       renderRankings();
+      renderLiveRtpTicker();
     }
 
     function copyTextFallback(text, successMsg) {
@@ -1247,6 +1388,53 @@
     document.addEventListener("DOMContentLoaded", () => {
       updateAll();
       renderCatalogTable();
+
+      // Live RTP Ticker Interactions (Pause/Play, Mode Toggle, Click-to-Load)
+      const tickerBar = document.getElementById("liveTickerBar");
+      const tickerPauseBtn = document.getElementById("tickerPauseBtn");
+      const tickerPauseIcon = document.getElementById("tickerPauseIcon");
+      const tickerPlayIcon = document.getElementById("tickerPlayIcon");
+      const tickerModeToggle = document.getElementById("tickerModeToggle");
+
+      tickerPauseBtn.addEventListener("click", () => {
+        state.tickerPaused = !state.tickerPaused;
+        tickerBar.classList.toggle("is-paused", state.tickerPaused);
+        tickerPauseIcon.classList.toggle("hidden", state.tickerPaused);
+        tickerPlayIcon.classList.toggle("hidden", !state.tickerPaused);
+      });
+
+      tickerModeToggle.addEventListener("click", () => {
+        state.tickerBadgeMode = state.tickerBadgeMode === "volatility" ? "edge" : "volatility";
+        tickerModeToggle.textContent = state.tickerBadgeMode === "volatility" ? "VOLATILITY" : "HOUSE EDGE";
+        renderLiveRtpTicker();
+      });
+
+      document.getElementById("rtpTickerTrack").addEventListener("click", (e) => {
+        const itemBtn = e.target.closest("[data-ticker-game-id]");
+        if (!itemBtn) return;
+        const gameId = itemBtn.dataset.tickerGameId;
+        const game = getGameById(gameId);
+
+        const existingIdx = state.selectedIds.indexOf(gameId);
+        let targetSlot = state.nextTickerSlotIdx;
+
+        if (existingIdx !== -1) {
+          targetSlot = existingIdx;
+          showToast(`${game.name} is already active in Slot ${['A','B','C'][targetSlot]}`);
+        } else {
+          state.selectedIds[targetSlot] = gameId;
+          state.nextTickerSlotIdx = (targetSlot + 1) % 3;
+          updateAll();
+          showToast(`Loaded ${game.name} (${game.rtp.toFixed(2)}% RTP) into Slot ${['A','B','C'][targetSlot]}`);
+        }
+
+        const cardEl = document.querySelector(`[data-slot-card="${targetSlot}"]`);
+        if (cardEl) {
+          cardEl.classList.remove("slot-flash-anim");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("slot-flash-anim");
+        }
+      });
 
       const slotsContainer = document.getElementById("slotsContainer");
 
