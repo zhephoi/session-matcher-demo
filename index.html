@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHIPS // Session & Chips.gg Volatility Matcher</title>
+  <title>CHIPS.GG VOLATILITY MATCH</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -22,11 +22,11 @@
           },
           colors: {
             obsidian: {
-              950: '#04060A',
-              900: '#080C14',
-              850: '#0D131F',
-              800: '#121A2B',
-              700: '#1B263E',
+              950: '#04060B',
+              900: '#070B14',
+              850: '#0B111E',
+              800: '#101829',
+              700: '#19243C',
             },
             neon: {
               blue: '#00D2FF',
@@ -36,9 +36,9 @@
             }
           },
           boxShadow: {
-            'neon-sm': '0 0 12px rgba(0, 210, 255, 0.25)',
-            'neon-md': '0 0 24px rgba(0, 210, 255, 0.35), inset 0 0 12px rgba(0, 210, 255, 0.1)',
-            'neon-lg': '0 0 36px rgba(0, 210, 255, 0.45), inset 0 0 18px rgba(0, 210, 255, 0.15)',
+            'neon-sm': '0 0 14px rgba(0, 210, 255, 0.25)',
+            'neon-md': '0 0 26px rgba(0, 210, 255, 0.35), inset 0 0 12px rgba(0, 210, 255, 0.1)',
+            'neon-lg': '0 0 40px rgba(0, 210, 255, 0.45), inset 0 0 18px rgba(0, 210, 255, 0.15)',
           }
         }
       }
@@ -46,13 +46,13 @@
   </script>
 
   <style>
-    /* Custom scrollbar & subtle grid backdrop */
+    /* Sleek dark obsidian & neon blue grid backdrop */
     body {
-      background-color: #04060A;
+      background-color: #04060B;
       color: #F8FAFC;
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(0, 210, 255, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 12% 0%, rgba(0, 210, 255, 0.10) 0%, transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.09) 0%, transparent 46%),
         linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
@@ -63,59 +63,70 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #080C14;
+      background: #070B14;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1B263E;
+      background: #19243C;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #00D2FF;
     }
 
+    /* Hide number input arrows */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
     .glass-card {
-      background: linear-gradient(160deg, rgba(18, 26, 43, 0.85) 0%, rgba(8, 12, 20, 0.94) 100%);
+      background: linear-gradient(160deg, rgba(16, 24, 41, 0.88) 0%, rgba(7, 11, 20, 0.95) 100%);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .neon-border-active {
-      border-color: rgba(0, 210, 255, 0.75) !important;
-      box-shadow: 0 0 28px rgba(0, 210, 255, 0.25), inset 0 0 14px rgba(0, 210, 255, 0.08);
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 1; }
-    }
-    .animate-pulse-subtle {
-      animation: pulseGlow 3s infinite ease-in-out;
+      border-color: rgba(0, 210, 255, 0.78) !important;
+      box-shadow: 0 0 30px rgba(0, 210, 255, 0.25), inset 0 0 14px rgba(0, 210, 255, 0.08);
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-neon-blue selection:text-obsidian-950 pb-16">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/85 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon-blue to-blue-600 flex items-center justify-center shadow-neon-sm">
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Chips.gg Brand Emblem -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon-blue via-sky-400 to-blue-600 flex items-center justify-center shadow-neon-sm shrink-0">
           <svg class="w-5 h-5 text-obsidian-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="3" x2="12" y2="8"></line>
+            <line x1="12" y1="16" x2="12" y2="21"></line>
+            <line x1="3" y1="12" x2="8" y2="12"></line>
+            <line x1="16" y1="12" x2="21" y2="12"></line>
           </svg>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">VOLATILITY<span class="text-neon-blue">MATCH</span></span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-neon-blue/15 text-neon-blue border border-neon-blue/30">
-              EV ENGINE v2.4
+            <h1 class="font-black tracking-tight text-white text-sm sm:text-lg truncate">
+              CHIPS.GG <span class="text-neon-blue">VOLATILITY MATCH</span>
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-neon-blue/15 text-neon-blue border border-neon-blue/30 shrink-0">
+              EV ENGINE
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Crypto Casino Session &amp; House-Edge Optimizer</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block truncate">Session Bankroll, Volatility &amp; House-Edge Optimizer</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-2 shrink-0">
         <button
           id="randomizeBtn"
           type="button"
@@ -129,13 +140,14 @@
             <line x1="15" y1="15" x2="21" y2="21"></line>
             <line x1="4" y1="4" x2="9" y2="9"></line>
           </svg>
-          <span>Randomize Trio</span>
+          <span class="hidden sm:inline">Randomize Trio</span>
+          <span class="sm:hidden">Random</span>
         </button>
 
         <button
           id="openCatalogBtn"
           type="button"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-neon-blue/15 hover:bg-neon-blue/25 text-neon-blue border border-neon-blue/40 shadow-neon-sm transition-all flex items-center gap-1.5 active:scale-95"
+          class="px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-neon-blue/15 hover:bg-neon-blue/25 text-neon-blue border border-neon-blue/40 shadow-neon-sm transition-all flex items-center gap-1.5 active:scale-95"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
@@ -148,10 +160,10 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
+  <!-- Main Interactive Workspace -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
 
-    <!-- STEP 1: 3-SLOT AUTO-COMPLETE PICKER -->
+    <!-- STEP 01: 3-SLOT AUTO-COMPLETE PICKER -->
     <section aria-labelledby="step1-heading" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
@@ -159,79 +171,86 @@
             <span class="px-2 py-0.5 rounded-md bg-neon-blue text-obsidian-950 font-mono font-bold text-xs">STEP 01</span>
             <h2 id="step1-heading" class="text-lg sm:text-xl font-bold text-white tracking-tight">Select 3 Candidate Games</h2>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Search across 68 verified titles by name, provider, or volatility tier to compare mathematical edge &amp; variance.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Search 68 Chips Originals &amp; major slots by title, provider, or volatility tier to compare edge &amp; variance.</p>
         </div>
 
-        <!-- Quick Presets -->
+        <!-- Quick Trio Presets -->
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="text-slate-500 font-medium mr-1">Quick Load:</span>
-          <button type="button" data-preset="balanced" class="preset-btn px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10 transition">Originals vs Slots</button>
-          <button type="button" data-preset="wager" class="preset-btn px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10 transition">Wager Grinders</button>
-          <button type="button" data-preset="maxwin" class="preset-btn px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10 transition">1000x / Extreme Hunt</button>
+          <span class="text-slate-500 font-medium mr-1">Presets:</span>
+          <button type="button" data-preset="balanced" class="preset-btn px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10 hover:border-neon-blue/40 transition">Originals vs Slots</button>
+          <button type="button" data-preset="wager" class="preset-btn px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10 hover:border-neon-blue/40 transition">Wager Grinders</button>
+          <button type="button" data-preset="maxwin" class="preset-btn px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10 hover:border-neon-blue/40 transition">Extreme Max-Win Hunt</button>
         </div>
       </div>
 
-      <!-- 3 Slot Cards Grid -->
+      <!-- 3 Game Selector Cards -->
       <div id="slotsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Populated dynamically via JS -->
+        <!-- Dynamically rendered by JS -->
       </div>
     </section>
 
-    <!-- STEP 2: ONE-TAP PLAYER PROFILER -->
+    <!-- STEP 02: ONE-TAP PLAYER PROFILER -->
     <section aria-labelledby="step2-heading" class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-neon-blue text-obsidian-950 font-mono font-bold text-xs">STEP 02</span>
             <h2 id="step2-heading" class="text-lg sm:text-xl font-bold text-white tracking-tight">One-Tap Session Profiler</h2>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Tap your current bankroll runway, emotional/variance trend, and primary objective.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Tap your remaining spin runway, current variance trend, and primary objective.</p>
         </div>
 
-        <!-- Optional Base Bet Size Selector -->
-        <div class="flex items-center gap-2 bg-obsidian-950/80 p-2 rounded-xl border border-white/10 self-start md:self-auto">
-          <span class="text-xs font-medium text-slate-400 pl-1">Unit Bet:</span>
-          <div id="betSizeGroup" class="flex items-center gap-1">
-            <!-- Bet size pills injected by JS -->
+        <!-- Unit Bet Size Selector + Custom Bet Input -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/90 p-2 rounded-xl border border-white/10 self-start xl:self-auto">
+          <span class="text-xs font-medium text-slate-400 pl-1 mr-0.5">Unit Bet:</span>
+          <div id="betSizeGroup" class="flex flex-wrap items-center gap-1">
+            <!-- Preset bet pills injected by JS -->
+          </div>
+          <div class="relative flex items-center ml-1">
+            <span class="text-xs font-mono text-slate-400 absolute left-2 pointer-events-none">$</span>
+            <input
+              id="customBetInput"
+              type="number"
+              min="0.01"
+              max="10000"
+              step="0.10"
+              placeholder="Custom"
+              aria-label="Custom unit bet in USD"
+              class="w-20 bg-obsidian-850 border border-white/15 focus:border-neon-blue rounded-lg pl-5 pr-2 py-1 text-xs font-mono text-white placeholder-slate-500 outline-none transition"
+            />
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Profiler Dimension 1: Bet Runway -->
+        <!-- Dimension 1: Bet Runway -->
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Bet Runway (Balance Depth)
-            </label>
-          </div>
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Bet Runway (Balance Depth)
+          </label>
           <div id="runwayGroup" class="grid grid-cols-2 gap-2">
             <!-- Runway pills injected by JS -->
           </div>
         </div>
 
-        <!-- Profiler Dimension 2: Current Session Trend -->
+        <!-- Dimension 2: Current Session Trend -->
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-              Current Session Trend
-            </label>
-          </div>
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Current Session Trend
+          </label>
           <div id="trendGroup" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2">
             <!-- Trend pills injected by JS -->
           </div>
         </div>
 
-        <!-- Profiler Dimension 3: Primary Goal -->
+        <!-- Dimension 3: Primary Goal -->
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-              Primary Objective
-            </label>
-          </div>
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            Primary Goal
+          </label>
           <div id="goalGroup" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2">
             <!-- Goal pills injected by JS -->
           </div>
@@ -239,49 +258,49 @@
       </div>
     </section>
 
-    <!-- STEP 3: SMART RANKING OUTPUT -->
+    <!-- STEP 03: SMART RANKING & EV OUTPUT -->
     <section aria-labelledby="step3-heading" class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-neon-blue text-obsidian-950 font-mono font-bold text-xs">STEP 03</span>
-            <h2 id="step3-heading" class="text-lg sm:text-xl font-bold text-white tracking-tight">Smart Ranking &amp; EV Analysis</h2>
+            <h2 id="step3-heading" class="text-lg sm:text-xl font-bold text-white tracking-tight">Smart Ranking &amp; EV Output</h2>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">Real-time ranking weighted by RTP efficiency, risk-of-ruin runway, and tilt protection.</p>
         </div>
-        <div id="activeProfileSummary" class="text-xs font-mono text-neon-blue bg-neon-blue/10 border border-neon-blue/25 px-3 py-1.5 rounded-xl">
-          <!-- Active profile tags -->
+        <div id="activeProfileSummary" class="text-xs font-mono text-neon-blue bg-neon-blue/10 border border-neon-blue/25 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+          <!-- Active profile summary -->
         </div>
       </div>
 
       <!-- Ranked Cards Grid (#1 Best Pick, #2 Runner Up, #3 Risky Choice) -->
       <div id="rankingCardsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Rendered dynamically by JS -->
+        <!-- Dynamically rendered by JS -->
       </div>
 
-      <!-- Tactical Breakdown Box -->
+      <!-- Data-Driven Strategy Breakdown Box -->
       <div id="tacticalBreakdownBox" class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-neon-blue relative overflow-hidden">
-        <!-- Rendered dynamically by JS -->
+        <!-- Dynamically rendered by JS -->
       </div>
     </section>
 
   </main>
 
-  <!-- FULL 68-GAME JSON CATALOG MODAL -->
+  <!-- 68-GAME JSON CATALOG MODAL -->
   <div id="catalogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
     <div class="bg-obsidian-900 border border-white/15 rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-obsidian-950">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-            <span>Built-In Crypto Casino Game Database</span>
+            <span>CHIPS.GG Verified Game Database</span>
             <span id="catalogCountBadge" class="px-2 py-0.5 rounded-full text-xs font-mono bg-neon-blue/15 text-neon-blue border border-neon-blue/30">68 Games</span>
           </h3>
-          <p class="text-xs text-slate-400">Verified theoretical RTPs, house edges, volatility tiers &amp; max win multipliers.</p>
+          <p class="text-xs text-slate-400">Built-in JSON catalog with verified RTPs, house edges, volatility ratings &amp; max win multipliers.</p>
         </div>
 
         <div class="flex items-center gap-2">
-          <!-- View Toggle: Table vs Raw JSON -->
+          <!-- Toggle Table View vs Raw JSON View -->
           <div class="inline-flex rounded-xl bg-obsidian-800 p-1 border border-white/10">
             <button type="button" id="viewTableBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-neon-blue text-obsidian-950 transition">Table View</button>
             <button type="button" id="viewJsonBtn" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Raw JSON</button>
@@ -299,11 +318,11 @@
       </div>
 
       <!-- Filter Bar -->
-      <div id="catalogFilterBar" class="px-5 py-3 bg-obsidian-900 border-b border-white/10 flex flex-wrap items-center gap-2.5">
+      <div class="px-5 py-3 bg-obsidian-900 border-b border-white/10 flex flex-wrap items-center gap-2.5">
         <input
           id="catalogSearchInput"
           type="text"
-          placeholder="Filter by title, provider, or volatility..."
+          placeholder="Search title, provider, or volatility..."
           class="flex-1 min-w-[200px] bg-obsidian-950 border border-white/15 focus:border-neon-blue rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none"
         />
         <select id="catalogProviderFilter" class="bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 outline-none focus:border-neon-blue">
@@ -322,7 +341,7 @@
         </select>
       </div>
 
-      <!-- Modal Content Body -->
+      <!-- Modal Content Area -->
       <div class="flex-1 overflow-y-auto p-4 sm:p-5">
         <!-- Table View -->
         <div id="catalogTableWrapper" class="overflow-x-auto rounded-xl border border-white/10">
@@ -335,7 +354,7 @@
                 <th class="py-3 px-3.5">House Edge</th>
                 <th class="py-3 px-3.5">Volatility</th>
                 <th class="py-3 px-3.5">Max Win</th>
-                <th class="py-3 px-3.5 text-right">Quick Load</th>
+                <th class="py-3 px-3.5 text-right">Assign Slot</th>
               </tr>
             </thead>
             <tbody id="catalogTableBody" class="divide-y divide-white/5">
@@ -356,6 +375,47 @@
     </div>
   </div>
 
+  <!-- Simulated Deep-Link Preview Modal for "Play on Chips.gg" -->
+  <div id="playPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-obsidian-900 border border-neon-blue/50 rounded-2xl max-w-md w-full p-6 shadow-neon-lg space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-neon-blue/15 border border-neon-blue/40 flex items-center justify-center text-neon-blue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-neon-blue font-bold">Chips.gg Deep-Link Preview</span>
+            <h4 id="playModalTitle" class="text-base font-extrabold text-white">Game Title</h4>
+          </div>
+        </div>
+        <button type="button" id="closePlayModalBtn" class="p-1.5 rounded-lg bg-obsidian-800 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        In production, clicking <strong>Play on Chips.gg</strong> routes the player straight into the game lobby with their matched unit bet pre-configured:
+      </p>
+
+      <div class="bg-obsidian-950 border border-white/10 rounded-xl p-3 font-mono text-xs text-neon-cyan break-all" id="playModalUrl">
+        https://chips.gg/games/originals/limbo
+      </div>
+
+      <div id="playModalStats" class="grid grid-cols-3 gap-2 text-center">
+        <!-- Injected dynamically -->
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="copySlugBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-slate-200 border border-white/10 transition">
+          Copy Route URL
+        </button>
+        <button type="button" id="confirmPlayModalBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-neon-blue text-obsidian-950 hover:bg-sky-300 shadow-neon-sm transition">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-obsidian-800 border border-neon-blue/50 text-white px-4 py-2.5 rounded-xl shadow-neon-md text-xs sm:text-sm font-medium flex items-center gap-2">
@@ -367,85 +427,85 @@
   <script>
     /**
      * ============================================================================
-     * 1. BUILT-IN GAME CATALOG (68 Authentic Crypto Casino Games)
+     * 1. BUILT-IN 68-GAME CATALOG (12 Chips Originals + 22 Pragmatic + 18 Hacksaw + 16 Nolimit)
      * ============================================================================
      */
     const RAW_GAMES = [
       // --- CHIPS ORIGINALS (12 Games) ---
-      { id: "chips-dice", name: "Dice", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "9,900x", note: "Adjustable win chance with instant 1.00% house edge." },
-      { id: "chips-limbo", name: "Limbo", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000,000x", note: "Target multiplier hunting with 99.00% theoretical return." },
-      { id: "chips-mines", name: "Mines", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "5,000,000x", note: "Scalable grid risk from 1 to 24 mines at 1% edge." },
-      { id: "chips-plinko", name: "Plinko", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000x", note: "Configurable 8–16 rows & Low/Med/High pin risk." },
-      { id: "chips-crash", name: "Crash", provider: "Chips Originals", rtp: 99.00, volatility: "High", maxWin: "1,000,000x", note: "Real-time exponential curve with auto-cashout control." },
-      { id: "chips-keno", name: "Keno", provider: "Chips Originals", rtp: 99.00, volatility: "High", maxWin: "1,000x", note: "Classic 40-tile number draw with 99% return." },
-      { id: "chips-hilo", name: "HiLo", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "10,000x", note: "Sequential card prediction with low variance cashouts." },
-      { id: "chips-wheel", name: "Wheel", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "49.50x", note: "Smooth segment multipliers ideal for steady wager turnover." },
-      { id: "chips-tower", name: "Tower", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "50,000x", note: "Step-by-step climbing volatility with 1% edge." },
-      { id: "chips-blackjack", name: "Blackjack", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "2.5x", note: "Lowest variance table staple for bankroll preservation." },
-      { id: "chips-videopoker", name: "Video Poker", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "800x", note: "Jacks or Better paytable with low variance & 99% RTP." },
-      { id: "chips-roulette", name: "Roulette", provider: "Chips Originals", rtp: 97.30, volatility: "Low", maxWin: "36x", note: "Single-zero European layout (2.70% house edge)." },
+      { id: "chips-dice", slug: "/games/originals/dice", name: "Dice", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "9,900x", note: "Adjustable roll-over/under probability with a flat 1.00% house edge." },
+      { id: "chips-limbo", slug: "/games/originals/limbo", name: "Limbo", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000,000x", note: "Custom target multiplier hunting with 99.00% provably fair RTP." },
+      { id: "chips-mines", slug: "/games/originals/mines", name: "Mines", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "5,000,000x", note: "5x5 grid with 1–24 mines allowing granular risk control at 1% edge." },
+      { id: "chips-plinko", slug: "/games/originals/plinko", name: "Plinko", provider: "Chips Originals", rtp: 99.00, volatility: "High", maxWin: "1,000x", note: "16-row High-Risk pin pyramid targeting 1,000x edge pockets at 99% RTP." },
+      { id: "chips-crash", slug: "/games/originals/crash", name: "Crash", provider: "Chips Originals", rtp: 99.00, volatility: "High", maxWin: "1,000,000x", note: "Exponential multiplier curve with auto-cashout discipline and 1% edge." },
+      { id: "chips-keno", slug: "/games/originals/keno", name: "Keno", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "1,000x", note: "40-number draw board with configurable risk modes and 99.00% return." },
+      { id: "chips-hilo", slug: "/games/originals/hilo", name: "Hilo", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "10,000x", note: "Sequential higher/lower card streak with low-variance early cashouts." },
+      { id: "chips-wheel", slug: "/games/originals/wheel", name: "Wheel", provider: "Chips Originals", rtp: 99.00, volatility: "Medium", maxWin: "49.50x", note: "Multi-segment wheel offering balanced hit rates and 1.00% house edge." },
+      { id: "chips-diamonds", slug: "/games/originals/diamonds", name: "Diamonds", provider: "Chips Originals", rtp: 99.00, volatility: "Low", maxWin: "50x", note: "5-gem poker-hand paytable with smooth low variance & 99% RTP." },
+      { id: "chips-blackjack", slug: "/games/originals/blackjack", name: "Blackjack", provider: "Chips Originals", rtp: 99.50, volatility: "Low", maxWin: "2.5x", note: "Ultra-lean 0.50% house edge staple for bankroll preservation & wager volume." },
+      { id: "chips-twentyone", slug: "/games/originals/twenty-one", name: "Twenty One", provider: "Chips Originals", rtp: 99.20, volatility: "Low", maxWin: "5x", note: "Fast-paced 21 card variant delivering 99.20% RTP and low drawdown." },
+      { id: "chips-roulette", slug: "/games/originals/roulette", name: "Roulette", provider: "Chips Originals", rtp: 97.30, volatility: "Low", maxWin: "36x", note: "Single-zero European layout (2.70% house edge) with even-money coverage." },
 
       // --- PRAGMATIC PLAY (22 Games) ---
-      { id: "prag-gates", name: "Gates of Olympus", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Pay-anywhere tumbles with up to 500x multiplier orbs." },
-      { id: "prag-gates1000", name: "Gates of Olympus 1000", provider: "Pragmatic Play", rtp: 96.50, volatility: "Extreme", maxWin: "15,000x", note: "Supercharged 1,000x orbs and 3x higher max cap." },
-      { id: "prag-sweet", name: "Sweet Bonanza", provider: "Pragmatic Play", rtp: 96.48, volatility: "High", maxWin: "21,100x", note: "Cluster tumbles with 100x rainbow multiplier bombs." },
-      { id: "prag-sweet1000", name: "Sweet Bonanza 1000", provider: "Pragmatic Play", rtp: 96.53, volatility: "Extreme", maxWin: "25,000x", note: "Upgraded 1,000x bombs with spiky bonus distribution." },
-      { id: "prag-sugar", name: "Sugar Rush", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Persistent grid spot multipliers doubling up to 128x." },
-      { id: "prag-sugar1000", name: "Sugar Rush 1000", provider: "Pragmatic Play", rtp: 96.53, volatility: "Extreme", maxWin: "25,000x", note: "Spot multipliers scale up to 1,024x for massive spikes." },
-      { id: "prag-bigbass", name: "Big Bass Bonanza", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "2,100x", note: "Classic fisherman collector with 10x final level." },
-      { id: "prag-bigbass-splash", name: "Big Bass Splash", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "5,000x", note: "Pre-bonus modifiers and stacked fisherman retriggers." },
-      { id: "prag-bigbass-amazon", name: "Big Bass Amazon Xtreme", provider: "Pragmatic Play", rtp: 96.07, volatility: "Extreme", maxWin: "10,000x", note: "Up to 50x multiplier trail with brutal base volatility." },
-      { id: "prag-doghouse", name: "The Dog House", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "6,750x", note: "Sticky wild multipliers on reels 2, 3, and 4." },
-      { id: "prag-doghouse-mw", name: "The Dog House Megaways", provider: "Pragmatic Play", rtp: 96.55, volatility: "High", maxWin: "12,305x", note: "Choice of Sticky Wilds or Raining Wilds free spins." },
-      { id: "prag-starlight", name: "Starlight Princess", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Anime-styled scatter pays with cumulative free spin multipliers." },
-      { id: "prag-starlight1000", name: "Starlight Princess 1000", provider: "Pragmatic Play", rtp: 96.50, volatility: "Extreme", maxWin: "15,000x", note: "1,000x multiplier hearts for high-variance bonus hunts." },
-      { id: "prag-wolfgold", name: "Wolf Gold", provider: "Pragmatic Play", rtp: 96.01, volatility: "Medium", maxWin: "2,500x", note: "Balanced Money Respin & Giant Symbol free spins." },
-      { id: "prag-madame-mw", name: "Madame Destiny Megaways", provider: "Pragmatic Play", rtp: 96.56, volatility: "High", maxWin: "5,000x", note: "Multiplier wheel before free spins with 2x wilds." },
-      { id: "prag-fruitparty", name: "Fruit Party", provider: "Pragmatic Play", rtp: 96.47, volatility: "High", maxWin: "5,000x", note: "Random 2x–4x cluster multipliers combining up to 256x." },
-      { id: "prag-zeushades", name: "Zeus vs Hades - Gods of War", provider: "Pragmatic Play", rtp: 96.07, volatility: "Extreme", maxWin: "15,000x", note: "Switchable Olympus/Hades modes with expanding duel wilds." },
-      { id: "prag-wildwest", name: "Wild West Gold", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "10,000x", note: "Sticky 2x–5x wilds with frequent badge retriggers." },
-      { id: "prag-mustang", name: "Mustangs Gold", provider: "Pragmatic Play", rtp: 96.53, volatility: "Medium", maxWin: "12,000x", note: "Smooth base hit rate with Money Collect & Jackpot reveal." },
-      { id: "prag-scarab", name: "John Hunter and the Tomb of the Scarab Queen", provider: "Pragmatic Play", rtp: 96.50, volatility: "Medium", maxWin: "10,500x", note: "Steady medium-variance cash collect mechanics." },
-      { id: "prag-catfather", name: "The Catfather", provider: "Pragmatic Play", rtp: 98.10, volatility: "Low", maxWin: "2,251x", note: "Ultra-high 98.10% slot RTP with stacked random wilds." },
-      { id: "prag-888gold", name: "888 Gold", provider: "Pragmatic Play", rtp: 97.52, volatility: "Low", maxWin: "6,000x", note: "Classic 3-reel low-variance slot with 97.52% RTP." },
+      { id: "prag-gates", slug: "/games/pragmatic-play/gates-of-olympus", name: "Gates of Olympus", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Pay-anywhere tumbles with cumulative multiplier orbs up to 500x." },
+      { id: "prag-sweet", slug: "/games/pragmatic-play/sweet-bonanza", name: "Sweet Bonanza", provider: "Pragmatic Play", rtp: 96.48, volatility: "High", maxWin: "21,100x", note: "Scatter-pay tumbles with 100x rainbow multiplier bombs in free spins." },
+      { id: "prag-sugar", slug: "/games/pragmatic-play/sugar-rush", name: "Sugar Rush", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Cluster grid where persistent spot multipliers double up to 128x." },
+      { id: "prag-sugar-xmas", slug: "/games/pragmatic-play/sugar-rush-xmas", name: "Sugar Rush Xmas", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "Festive cluster-pays grid with sticky doubling spot multipliers." },
+      { id: "prag-doghouse", slug: "/games/pragmatic-play/the-dog-house", name: "The Dog House", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "6,750x", note: "20-line classic with sticky 2x & 3x wild multipliers on reels 2–4." },
+      { id: "prag-doghouse-mw", slug: "/games/pragmatic-play/the-dog-house-megaways", name: "The Dog House Megaways", provider: "Pragmatic Play", rtp: 96.55, volatility: "High", maxWin: "12,305x", note: "Up to 117,649 ways with choice of Sticky Wilds or Raining Wilds." },
+      { id: "prag-bigbass", slug: "/games/pragmatic-play/big-bass-bonanza", name: "Big Bass Bonanza", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "2,100x", note: "Fisherman money-collect trail scaling up to 10x on the 3rd retrigger." },
+      { id: "prag-bigbass-splash", slug: "/games/pragmatic-play/big-bass-splash", name: "Big Bass Splash", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "5,000x", note: "Pre-bonus modifiers with extra fishermen, dynamite, and level-2 starts." },
+      { id: "prag-starlight", slug: "/games/pragmatic-play/starlight-princess", name: "Starlight Princess", provider: "Pragmatic Play", rtp: 96.50, volatility: "High", maxWin: "5,000x", note: "High-tempo scatter-pay tumbles with global free-spin multiplier meter." },
+      { id: "prag-zeushades", slug: "/games/pragmatic-play/zeus-vs-hades-gods-of-war", name: "Zeus vs Hades - Gods of War", provider: "Pragmatic Play", rtp: 96.07, volatility: "Extreme", maxWin: "15,000x", note: "Dual Olympus/Hades volatility modes with expanding multiplier duel wilds." },
+      { id: "prag-fruitparty", slug: "/games/pragmatic-play/fruit-party", name: "Fruit Party", provider: "Pragmatic Play", rtp: 96.47, volatility: "High", maxWin: "5,000x", note: "7x7 cluster tumbles where random 2x/4x multipliers combine up to 256x." },
+      { id: "prag-madame-mw", slug: "/games/pragmatic-play/madame-destiny-megaways", name: "Madame Destiny Megaways", provider: "Pragmatic Play", rtp: 96.56, volatility: "High", maxWin: "5,000x", note: "Multiplier wheel before free spins paired with 2x wild multipliers." },
+      { id: "prag-wildwest", slug: "/games/pragmatic-play/wild-west-gold", name: "Wild West Gold", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "10,000x", note: "Sticky 2x–5x wilds with frequent sheriff-badge free spin retriggers." },
+      { id: "prag-buffaloking-mw", slug: "/games/pragmatic-play/buffalo-king-megaways", name: "Buffalo King Megaways", provider: "Pragmatic Play", rtp: 96.52, volatility: "High", maxWin: "5,000x", note: "200,704 Megaways with multiplying wild combos during free spins." },
+      { id: "prag-gemsbonanza", slug: "/games/pragmatic-play/gems-bonanza", name: "Gems Bonanza", provider: "Pragmatic Play", rtp: 96.51, volatility: "High", maxWin: "10,000x", note: "8x8 cluster grid with 5 spin modifiers and 5-level Gold Fever progressive." },
+      { id: "prag-wolfgold", slug: "/games/pragmatic-play/wolf-gold", name: "Wolf Gold", provider: "Pragmatic Play", rtp: 96.01, volatility: "Medium", maxWin: "2,500x", note: "Steady medium-variance Money Respin & 3x3 Giant Symbol free spins." },
+      { id: "prag-santas-wonderland", slug: "/games/pragmatic-play/santas-wonderland", name: "Santas Wonderland", provider: "Pragmatic Play", rtp: 96.23, volatility: "High", maxWin: "7,500x", note: "Snowflake grid modifiers feeding into Midnight Riches multiplier levels." },
+      { id: "prag-santas-gifts", slug: "/games/pragmatic-play/santas-great-gifts", name: "Santas Great Gifts", provider: "Pragmatic Play", rtp: 96.25, volatility: "High", maxWin: "5,000x", note: "4-tier progressive multiplier gift orbs up to 100x in free spins." },
+      { id: "prag-sweet1000", slug: "/games/pragmatic-play/sweet-bonanza-1000", name: "Sweet Bonanza 1000", provider: "Pragmatic Play", rtp: 96.53, volatility: "Extreme", maxWin: "25,000x", note: "Supercharged 1,000x multiplier bombs with extreme bonus spike potential." },
+      { id: "prag-gates1000", slug: "/games/pragmatic-play/gates-of-olympus-1000", name: "Gates of Olympus 1000", provider: "Pragmatic Play", rtp: 96.50, volatility: "Extreme", maxWin: "15,000x", note: "Upgraded 1,000x Zeus orbs and 3x higher max-win ceiling." },
+      { id: "prag-cleocatra", slug: "/games/pragmatic-play/cleocatra", name: "Cleocatra", provider: "Pragmatic Play", rtp: 96.20, volatility: "High", maxWin: "5,000x", note: "Sticky multiplier wilds on reels 2–5 plus full-stack reel-1 respins." },
+      { id: "prag-floatingdragon", slug: "/games/pragmatic-play/floating-dragon", name: "Floating Dragon", provider: "Pragmatic Play", rtp: 96.71, volatility: "High", maxWin: "5,000x", note: "Hold & Spin diamond coins combined with princess fish-collect trail." },
 
       // --- HACKSAW GAMING (18 Games) ---
-      { id: "hack-wanted", name: "Wanted Dead or a Wild", provider: "Hacksaw Gaming", rtp: 96.38, volatility: "High", maxWin: "12,500x", note: "Iconic VS expanding wild multipliers up to 100x." },
-      { id: "hack-lebandit", name: "Le Bandit", provider: "Hacksaw Gaming", rtp: 96.34, volatility: "Medium", maxWin: "10,000x", note: "Golden Squares coin reveal with forgiving medium variance." },
-      { id: "hack-lepharaoh", name: "Le Pharaoh", provider: "Hacksaw Gaming", rtp: 96.18, volatility: "Medium", maxWin: "15,000x", note: "Sticky Re-Drops and Clover multipliers with balanced pacing." },
-      { id: "hack-leviking", name: "Le Viking", provider: "Hacksaw Gaming", rtp: 96.32, volatility: "Medium", maxWin: "10,000x", note: "Raid Spins hold-and-win grid with steady bonus frequency." },
-      { id: "hack-ripcity", name: "RIP City", provider: "Hacksaw Gaming", rtp: 96.22, volatility: "Medium", maxWin: "12,500x", note: "Expanding Ro$$ Cat wilds with accessible 5-reel variance." },
-      { id: "hack-chaoscrew", name: "Chaos Crew", provider: "Hacksaw Gaming", rtp: 96.30, volatility: "High", maxWin: "10,000x", note: "Cranky Cat & Sketchy Skull reel-multiplier bonus." },
-      { id: "hack-chaoscrew2", name: "Chaos Crew 2", provider: "Hacksaw Gaming", rtp: 96.27, volatility: "Extreme", maxWin: "20,000x", note: "Super Best of Bonus & Epic Drop high-variance chaos." },
-      { id: "hack-dorkunit", name: "Dork Unit", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "Medium", maxWin: "10,000x", note: "Gift Box multipliers and Tiny Timmy sticky wild reels." },
-      { id: "hack-anubis", name: "Hand of Anubis", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "High", maxWin: "10,000x", note: "Soul Orbs & Judgment bonus with brutal multiplier scaling." },
-      { id: "hack-stackem", name: "Stack 'Em", provider: "Hacksaw Gaming", rtp: 96.20, volatility: "High", maxWin: "10,000x", note: "Stacked reel multipliers in classic Canny the Can style." },
-      { id: "hack-fist", name: "Fist of Destruction", provider: "Hacksaw Gaming", rtp: 96.30, volatility: "High", maxWin: "10,000x", note: "Punching wild reels with Epic Drop fighter mechanics." },
-      { id: "hack-zezeus", name: "Ze Zeus", provider: "Hacksaw Gaming", rtp: 96.34, volatility: "Medium", maxWin: "10,000x", note: "Hand of Zeus coin collection with smooth medium variance." },
-      { id: "hack-densho", name: "Densho", provider: "Hacksaw Gaming", rtp: 96.33, volatility: "High", maxWin: "10,000x", note: "Ink-wash expanding wild multiplier reels up to 100x." },
-      { id: "hack-gladiator", name: "Gladiator Legends", provider: "Hacksaw Gaming", rtp: 96.31, volatility: "High", maxWin: "10,000x", note: "VS Duel reels & Champions of the Arena multiplier game." },
-      { id: "hack-666", name: "SixSixSix", provider: "Hacksaw Gaming", rtp: 96.15, volatility: "High", maxWin: "16,666x", note: "Wicked Wheels & gamble ladder with sharp bonus swings." },
-      { id: "hack-slayers", name: "Slayers Inc", provider: "Hacksaw Gaming", rtp: 96.28, volatility: "High", maxWin: "15,000x", note: "Cyberpunk Slayer Duel wild reels up to 500x." },
-      { id: "hack-bloodthirst", name: "Bloodthirst", provider: "Hacksaw Gaming", rtp: 96.19, volatility: "High", maxWin: "10,000x", note: "Monster Reels full-screen takeover multipliers." },
-      { id: "hack-cubes2", name: "Cubes 2", provider: "Hacksaw Gaming", rtp: 96.30, volatility: "High", maxWin: "10,500x", note: "Expanding 11x11 Rubik grid with corner multipliers." },
+      { id: "hack-wanted", slug: "/games/hacksaw-gaming/wanted-dead-or-a-wild", name: "Wanted Dead or a Wild", provider: "Hacksaw Gaming", rtp: 96.38, volatility: "High", maxWin: "12,500x", note: "Iconic VS expanding wild multipliers up to 100x & Duel at Dawn." },
+      { id: "hack-lebandit", slug: "/games/hacksaw-gaming/le-bandit", name: "Le Bandit", provider: "Hacksaw Gaming", rtp: 96.34, volatility: "Medium", maxWin: "10,000x", note: "Golden Squares coin reveal with forgiving medium-variance hit frequency." },
+      { id: "hack-lepharaoh", slug: "/games/hacksaw-gaming/le-pharaoh", name: "Le Pharaoh", provider: "Hacksaw Gaming", rtp: 96.18, volatility: "Medium", maxWin: "15,000x", note: "Sticky Re-Drops and Clover multipliers with balanced session pacing." },
+      { id: "hack-lecowboy", slug: "/games/hacksaw-gaming/le-cowboy", name: "Le Cowboy", provider: "Hacksaw Gaming", rtp: 96.26, volatility: "Medium", maxWin: "12,500x", note: "Smokey the Raccoon frontier cash-collect & multiplier squares." },
+      { id: "hack-leking", slug: "/games/hacksaw-gaming/le-king", name: "Le King", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "Medium", maxWin: "15,000x", note: "Royal Golden Squares & multi-tier Clover boosters with steady base hits." },
+      { id: "hack-lezeus", slug: "/games/hacksaw-gaming/le-zeus", name: "Le Zeus", provider: "Hacksaw Gaming", rtp: 96.28, volatility: "Medium", maxWin: "15,000x", note: "Lightning-charged Golden Squares and persistent multiplier pot collects." },
+      { id: "hack-chaoscrew", slug: "/games/hacksaw-gaming/chaos-crew", name: "Chaos Crew", provider: "Hacksaw Gaming", rtp: 96.30, volatility: "High", maxWin: "10,000x", note: "Cranky Cat & Sketchy Skull reel-multiplier bonus round." },
+      { id: "hack-chaoscrew2", slug: "/games/hacksaw-gaming/chaos-crew-2", name: "Chaos Crew 2", provider: "Hacksaw Gaming", rtp: 96.27, volatility: "Extreme", maxWin: "20,000x", note: "Super Best of Bonus & Epic Drop high-variance multiplier chaos." },
+      { id: "hack-ripcity", slug: "/games/hacksaw-gaming/rip-city", name: "RIP City", provider: "Hacksaw Gaming", rtp: 96.22, volatility: "Medium", maxWin: "12,500x", note: "Expanding Ro$$ Cat wilds up to 200x with accessible 5-reel variance." },
+      { id: "hack-dorkunit", slug: "/games/hacksaw-gaming/dork-unit", name: "Dork Unit", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "Medium", maxWin: "10,000x", note: "Gift Box multipliers and Tiny Timmy sticky wild reels." },
+      { id: "hack-anubis", slug: "/games/hacksaw-gaming/hand-of-anubis", name: "Hand of Anubis", provider: "Hacksaw Gaming", rtp: 96.24, volatility: "High", maxWin: "10,000x", note: "Soul Orbs & Judgment bonus with sharp multiplier scaling." },
+      { id: "hack-stackem", slug: "/games/hacksaw-gaming/stack-em", name: "Stack 'Em", provider: "Hacksaw Gaming", rtp: 96.20, volatility: "High", maxWin: "10,000x", note: "Stacked reel multipliers in classic Canny the Can cluster format." },
+      { id: "hack-gladiator", slug: "/games/hacksaw-gaming/gladiator-legends", name: "Gladiator Legends", provider: "Hacksaw Gaming", rtp: 96.31, volatility: "High", maxWin: "10,000x", note: "VS Duel reels & Champions of the Arena multiplier progression." },
+      { id: "hack-666", slug: "/games/hacksaw-gaming/sixsixsix", name: "SixSixSix", provider: "Hacksaw Gaming", rtp: 96.15, volatility: "High", maxWin: "16,666x", note: "Wicked Wheels & gamble wheel ladder with sharp bonus swings." },
+      { id: "hack-slayers", slug: "/games/hacksaw-gaming/slayers-inc", name: "Slayers Inc", provider: "Hacksaw Gaming", rtp: 96.28, volatility: "High", maxWin: "15,000x", note: "Cyberpunk Slayer Duel wild reels reaching up to 500x." },
+      { id: "hack-beamboys", slug: "/games/hacksaw-gaming/beam-boys", name: "Beam Boys", provider: "Hacksaw Gaming", rtp: 96.35, volatility: "Medium", maxWin: "12,500x", note: "Switchable Normal/Extreme laser-cat wild rows with 96.35% RTP." },
+      { id: "hack-xmasdrop", slug: "/games/hacksaw-gaming/xmas-drop", name: "Xmas Drop", provider: "Hacksaw Gaming", rtp: 96.22, volatility: "Medium", maxWin: "12,500x", note: "Expanding Wild Santa & Gift multiplier drops with medium variance." },
+      { id: "hack-dropem", slug: "/games/hacksaw-gaming/drop-em", name: "Drop 'Em", provider: "Hacksaw Gaming", rtp: 96.21, volatility: "High", maxWin: "10,000x", note: "Drop-symbol reel wipes with curated symbol pools in free spins." },
 
       // --- NOLIMIT CITY (16 Games) ---
-      { id: "nlc-mental", name: "Mental", provider: "Nolimit City", rtp: 96.08, volatility: "Extreme", maxWin: "66,666x", note: "Fire Frames, xSplit & Mental Transform maximum volatility." },
-      { id: "nlc-sanquentin", name: "San Quentin xWays", provider: "Nolimit City", rtp: 96.03, volatility: "Extreme", maxWin: "150,000x", note: "Lockdown Spins with Jumping Wilds & Enhancer Cells." },
-      { id: "nlc-sanquentin2", name: "San Quentin 2: Death Row", provider: "Nolimit City", rtp: 96.13, volatility: "Extreme", maxWin: "200,000x", note: "Green Mile Spins with up to 5 Jumping Wilds." },
-      { id: "nlc-tombstone", name: "Tombstone RIP", provider: "Nolimit City", rtp: 96.08, volatility: "Extreme", maxWin: "300,000x", note: "Industry-defining extreme variance & Boothill multipliers." },
-      { id: "nlc-firehole", name: "Fire in the Hole xBomb", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "60,000x", note: "Collapsing Mine grid with Lucky Wagon Spins." },
-      { id: "nlc-firehole2", name: "Fire in the Hole 2", provider: "Nolimit City", rtp: 96.07, volatility: "Extreme", maxWin: "65,000x", note: "Upgraded xHole, xBomb & persistent dwarf modifiers." },
-      { id: "nlc-deadwood", name: "Deadwood xNudge", provider: "Nolimit City", rtp: 96.03, volatility: "Extreme", maxWin: "13,950x", note: "Shoot Out Free Spins with Hunter xNudge wild stacks." },
-      { id: "nlc-punkrocker", name: "Punk Rocker", provider: "Nolimit City", rtp: 96.01, volatility: "High", maxWin: "15,072x", note: "Anarchy & Civil War Free Spins with Jumping Wilds." },
-      { id: "nlc-punkrocker2", name: "Punk Rocker 2", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "30,144x", note: "Disorder Spins with Burning Jumping Wild multipliers." },
-      { id: "nlc-eastwest", name: "East Coast vs West Coast", provider: "Nolimit City", rtp: 96.04, volatility: "High", maxWin: "30,618x", note: "Drive-By Respins & Coast to Coast 5-enhancer bonus." },
-      { id: "nlc-misery", name: "Misery Mining", provider: "Nolimit City", rtp: 96.09, volatility: "Extreme", maxWin: "70,000x", note: "Mouse Mode / Rat Mode grid expansion with massive tail risk." },
-      { id: "nlc-kenneth", name: "Kenneth Must Die", provider: "Nolimit City", rtp: 96.04, volatility: "Extreme", maxWin: "69,000x", note: "xHole & Beefy Spins with ultra-spiky bonus potential." },
-      { id: "nlc-folsom", name: "Folsom Prison", provider: "Nolimit City", rtp: 96.07, volatility: "High", maxWin: "75,000x", note: "Walk The Line & The Chair spins with Cockroach multipliers." },
-      { id: "nlc-dasxboot", name: "Das xBoot", provider: "Nolimit City", rtp: 96.05, volatility: "High", maxWin: "55,200x", note: "Silent Hunter & Wolf Pack Torpedo xWays reels." },
-      { id: "nlc-bookshadows", name: "Book of Shadows", provider: "Nolimit City", rtp: 96.01, volatility: "High", maxWin: "30,338x", note: "Configurable 3–5 Shadow Rows & Lucky Locks." },
-      { id: "nlc-duckhunters", name: "Duck Hunters", provider: "Nolimit City", rtp: 96.05, volatility: "Extreme", maxWin: "30,000x", note: "xWays position multipliers doubling up to 8,192x." }
+      { id: "nlc-mental", slug: "/games/nolimit-city/mental", name: "Mental", provider: "Nolimit City", rtp: 96.08, volatility: "Extreme", maxWin: "66,666x", note: "Fire Frames, xSplit & Mental Transform signature extreme variance." },
+      { id: "nlc-sanquentin", slug: "/games/nolimit-city/san-quentin-xways", name: "San Quentin xWays", provider: "Nolimit City", rtp: 96.03, volatility: "Extreme", maxWin: "150,000x", note: "Lockdown Spins with Jumping Wilds & top/bottom Enhancer Cells." },
+      { id: "nlc-tombstone", slug: "/games/nolimit-city/tombstone-rip", name: "Tombstone RIP", provider: "Nolimit City", rtp: 96.08, volatility: "Extreme", maxWin: "300,000x", note: "Ultra-high tail risk Boothill Free Spins with 300,000x cap." },
+      { id: "nlc-firehole", slug: "/games/nolimit-city/fire-in-the-hole-xbomb", name: "Fire in the Hole xBomb", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "60,000x", note: "Collapsing Mine grid with Lucky Wagon Spins coin collectors." },
+      { id: "nlc-firehole2", slug: "/games/nolimit-city/fire-in-the-hole-2", name: "Fire in the Hole 2", provider: "Nolimit City", rtp: 96.07, volatility: "Extreme", maxWin: "65,000x", note: "Upgraded xHole, xBomb & persistent dwarf modifiers." },
+      { id: "nlc-deadwood", slug: "/games/nolimit-city/deadwood", name: "Deadwood", provider: "Nolimit City", rtp: 96.03, volatility: "Extreme", maxWin: "13,950x", note: "Shoot Out Free Spins combining Hunter xNudge wilds & symbol wipes." },
+      { id: "nlc-punkrocker", slug: "/games/nolimit-city/punk-rocker", name: "Punk Rocker", provider: "Nolimit City", rtp: 96.01, volatility: "High", maxWin: "15,072x", note: "Anarchy & Civil War Free Spins with Molotov Jumping Wilds." },
+      { id: "nlc-punkrocker2", slug: "/games/nolimit-city/punk-rocker-2", name: "Punk Rocker 2", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "30,144x", note: "Disorder Spins with Burning Jumping Wild multipliers & xWays." },
+      { id: "nlc-xwayshoarder", slug: "/games/nolimit-city/xways-hoarder-xsplit", name: "xWays Hoarder xSplit", provider: "Nolimit City", rtp: 96.14, volatility: "Extreme", maxWin: "11,030x", note: "Wasteland Bunker Raid spins stripping low symbols into xWays stacks." },
+      { id: "nlc-elpaso", slug: "/games/nolimit-city/el-paso-gunfight-xnudge", name: "El Paso Gunfight xNudge", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "44,440x", note: "Switchable High/Extreme saloon stances & Drunken Gundfiguth&r spins." },
+      { id: "nlc-folsom", slug: "/games/nolimit-city/folsom-prison", name: "Folsom Prison", provider: "Nolimit City", rtp: 96.07, volatility: "High", maxWin: "75,000x", note: "Walk The Line & The Chair spins with Cockroach nest multipliers." },
+      { id: "nlc-karen", slug: "/games/nolimit-city/karen-maneater", name: "Karen Maneater", provider: "Nolimit City", rtp: 96.00, volatility: "Extreme", maxWin: "11,757x", note: "xWays & Infectious xWays diner grid with Bonus Meal upgrades." },
+      { id: "nlc-serial", slug: "/games/nolimit-city/serial", name: "Serial", provider: "Nolimit City", rtp: 96.07, volatility: "Extreme", maxWin: "74,800x", note: "The Search & The Kill spins with xBizarre multiplier ladder." },
+      { id: "nlc-kenneth", slug: "/games/nolimit-city/kenneth-must-die", name: "Kenneth Must Die", provider: "Nolimit City", rtp: 96.04, volatility: "Extreme", maxWin: "69,000x", note: "xHole & Beefy Spins delivering ultra-spiky bonus potential." },
+      { id: "nlc-loner", slug: "/games/nolimit-city/loner", name: "Loner", provider: "Nolimit City", rtp: 96.06, volatility: "Extreme", maxWin: "14,999x", note: "CRT Monitor modifiers, Pin the Win & Shoot Shoot Duck bonus." },
+      { id: "nlc-dasxboot", slug: "/games/nolimit-city/das-xboot", name: "Das xBoot", provider: "Nolimit City", rtp: 96.05, volatility: "High", maxWin: "55,200x", note: "Silent Hunter & Wolf Pack Torpedo xWays submarine reels." }
     ];
 
     // Hydrate every game with exact calculated House Edge
@@ -456,7 +516,7 @@
 
     /**
      * ============================================================================
-     * 2. APPLICATION STATE & PROFILER DEFINITIONS
+     * 2. SESSION PROFILER CONFIGURATION & STATE
      * ============================================================================
      */
     const PROFILER_CONFIG = {
@@ -494,22 +554,23 @@
           volAffinity: { Low: 14, Medium: 52, High: 88, Extreme: 100 }
         }
       ],
-      betSizes: [0.20, 1.00, 5.00, 10.00]
+      betSizes: [0.20, 0.50, 1.00, 2.00, 5.00, 10.00]
     };
 
     const state = {
-      selectedIds: ["chips-dice", "hack-wanted", "nlc-mental"],
+      selectedIds: ["chips-limbo", "hack-wanted", "nlc-mental"],
       openDropdownSlot: null,
       searchQueries: ["", "", ""],
       runway: "50to150",
       trend: "neutral",
       goal: "hunt",
-      betSize: 1.00
+      betSize: 1.00,
+      isCustomBet: false
     };
 
     /**
      * ============================================================================
-     * 3. HELPER UTILITIES & STYLING TOKENS
+     * 3. HELPER FUNCTIONS & VISUAL TOKENS
      * ============================================================================
      */
     function getGameById(id) {
@@ -528,6 +589,16 @@
           return "bg-rose-500/15 text-rose-300 border-rose-400/35";
         default:
           return "bg-slate-500/15 text-slate-300 border-slate-400/35";
+      }
+    }
+
+    function getVolatilityRiskLabel(vol) {
+      switch (vol) {
+        case "Low": return { text: "Low Drawdown Risk", color: "text-emerald-300" };
+        case "Medium": return { text: "Moderate Swing Risk", color: "text-cyan-300" };
+        case "High": return { text: "Elevated Variance Risk", color: "text-amber-300" };
+        case "Extreme": return { text: "Severe Tail-Risk / Dry Spells", color: "text-rose-300" };
+        default: return { text: "Standard Risk", color: "text-slate-300" };
       }
     }
 
@@ -556,7 +627,7 @@
 
     /**
      * ============================================================================
-     * 4. SMART RANKING & MATCH SCORE ENGINE
+     * 4. SMART RANKING & EV CALCULATION ENGINE
      * ============================================================================
      */
     function evaluateGameForSession(game) {
@@ -564,18 +635,17 @@
       const trendObj = PROFILER_CONFIG.trend.find(t => t.id === state.trend);
       const goalObj = PROFILER_CONFIG.goal.find(g => g.id === state.goal);
 
-      // 1. RTP Efficiency Score (Normalized from 96.00% -> 42 up to 99.00% -> 100)
-      const rtpNormalized = Math.min(100, Math.max(35, 42 + ((game.rtp - 96.0) / 3.0) * 58));
+      // 1. RTP Efficiency Score (Normalized across 96.00% -> 42 up to 99.50% -> 100)
+      const rtpNormalized = Math.min(100, Math.max(35, 42 + ((game.rtp - 96.0) / 3.5) * 58));
 
-      // 2. Runway-to-Volatility Alignment Score (with Trend modifier)
+      // 2. Runway-to-Volatility Alignment Score (adjusted by session trend)
       const baseRunwayFit = runwayObj.volScores[game.volatility] ?? 60;
       const trendAdjustment = trendObj.volMod[game.volatility] ?? 0;
       const runwayFitScore = Math.min(100, Math.max(8, baseRunwayFit + trendAdjustment));
 
-      // 3. Primary Goal Alignment Score (with Trend modifier & Max Win bonus for Hunt)
+      // 3. Primary Goal Alignment Score
       let baseGoalFit = goalObj.volAffinity[game.volatility] ?? 60;
       if (state.goal === "hunt") {
-        // Parse max win multiplier for subtle differentiation among High/Extreme slots
         const numericMax = parseFloat(game.maxWin.replace(/[,x]/g, "")) || 5000;
         if (numericMax >= 25000) baseGoalFit = Math.min(100, baseGoalFit + 4);
       }
@@ -585,15 +655,19 @@
       const { rtp: wRtp, runwayVol: wRunway, goalVol: wGoal } = goalObj.weights;
       let rawComposite = (rtpNormalized * wRtp) + (runwayFitScore * wRunway) + (goalFitScore * wGoal);
 
-      // Extra tilt guardrail penalty if user is "Down / Tilted" on Extreme volatility with short runway
-      if (state.trend === "tilted" && (game.volatility === "Extreme" || game.volatility === "High") && (state.runway === "lt50" || state.runway === "50to150")) {
+      // Tilt guardrail penalty on thin runways with High/Extreme variance
+      if (
+        state.trend === "tilted" &&
+        (game.volatility === "Extreme" || game.volatility === "High") &&
+        (state.runway === "lt50" || state.runway === "50to150")
+      ) {
         rawComposite -= 8;
       }
 
       const matchScore = Math.round(Math.min(99, Math.max(18, rawComposite)));
 
       // Expected House Edge Cost per 100 Spins
-      // Formula: 100 spins * (HouseEdge / 100) = HouseEdge in bet units (e.g., 1.00% edge = 1.00x bet per 100 spins)
+      // 100 spins * (houseEdge / 100) = houseEdge in bet multiples
       const costUnitsPer100 = game.houseEdge;
       const costDollarsPer100 = costUnitsPer100 * state.betSize;
 
@@ -617,9 +691,9 @@
       const trendObj = PROFILER_CONFIG.trend.find(t => t.id === state.trend);
       const goalObj = PROFILER_CONFIG.goal.find(g => g.id === state.goal);
 
-      const savingsVsThird = (third.costDollarsPer100 - top.costDollarsPer100);
+      const savingsVsThird = third.costDollarsPer100 - top.costDollarsPer100;
       const savingsText = savingsVsThird > 0.01
-        ? `saves <span class="text-emerald-300 font-mono font-semibold">$${savingsVsThird.toFixed(2)}</span> in expected house edge every 100 spins compared to ${third.game.name}`
+        ? `saves <span class="text-emerald-300 font-mono font-semibold">$${savingsVsThird.toFixed(2)}</span> in theoretical house-edge bleed every 100 spins vs. ${third.game.name}`
         : `matches ${third.game.name} on theoretical house edge (<span class="text-neon-blue font-mono font-semibold">${top.game.houseEdge.toFixed(2)}%</span>)`;
 
       let reasonHeadline = "";
@@ -627,26 +701,25 @@
       let riskWarning = "";
 
       if (state.trend === "tilted" && (top.game.volatility === "Low" || top.game.volatility === "Medium")) {
-        reasonHeadline = `Anti-Tilt Shield Active: ${top.game.name} Stabilizes Your Session`;
-        primaryWhy = `Because you're currently <strong>${trendObj.label}</strong> with a <strong>${runwayObj.label}</strong> runway and aiming to <strong>${goalObj.label}</strong>, <strong>${top.game.name}</strong> (${top.game.rtp.toFixed(2)}% RTP, ${top.game.volatility} volatility) prevents rapid dry-spell emotional chasing. It ${savingsText}.`;
+        reasonHeadline = `Anti-Tilt Shield Active: ${top.game.name} Stabilizes Your Balance`;
+        primaryWhy = `Because your session trend is <strong>${trendObj.label}</strong> with a <strong>${runwayObj.label}</strong> runway and a <strong>${goalObj.label}</strong> goal, <strong>${top.game.name}</strong> (${top.game.rtp.toFixed(2)}% RTP, ${top.game.volatility} volatility) shields you from dry-spell tilt chasing. It ${savingsText}.`;
       } else if (state.goal === "wager") {
         reasonHeadline = `Maximum Wager Efficiency: ${top.game.name} Minimizes Rollover Decay`;
-        primaryWhy = `For a <strong>${goalObj.label}</strong> objective over <strong>${runwayObj.label}</strong> (${trendObj.label}), <strong>${top.game.name}</strong> leads with a lean <strong>${top.game.houseEdge.toFixed(2)}% house edge</strong> ($${top.costDollarsPer100.toFixed(2)} theoretical cost per 100 spins at $${state.betSize.toFixed(2)}/spin) and ${top.game.volatility.toLowerCase()} variance so your balance recycles cleanly without busting early.`;
+        primaryWhy = `For a <strong>${goalObj.label}</strong> objective over <strong>${runwayObj.label}</strong> (${trendObj.label}), <strong>${top.game.name}</strong> leads with a lean <strong>${top.game.houseEdge.toFixed(2)}% house edge</strong> ($${top.costDollarsPer100.toFixed(2)} / ${top.costUnitsPer100.toFixed(2)}x bet per 100 spins) and ${top.game.volatility.toLowerCase()} variance so your balance recycles smoothly without busting early.`;
       } else if (state.goal === "preserve") {
         reasonHeadline = `Bankroll Preservation Fit: ${top.game.name} Maximizes Spin Longevity`;
-        primaryWhy = `With <strong>${runwayObj.label}</strong> and a <strong>${goalObj.label}</strong> priority while <strong>${trendObj.label}</strong>, <strong>${top.game.name}</strong> pairs ${top.game.volatility.toLowerCase()} hit-rate consistency with ${top.game.rtp.toFixed(2)}% RTP. It ${savingsText}, giving your bankroll the highest survival probability.`;
+        primaryWhy = `With <strong>${runwayObj.label}</strong> and a <strong>${goalObj.label}</strong> priority while <strong>${trendObj.label}</strong>, <strong>${top.game.name}</strong> pairs ${top.game.volatility.toLowerCase()} hit-rate consistency with ${top.game.rtp.toFixed(2)}% RTP. It ${savingsText}, giving your bankroll the highest session survival rate.`;
       } else {
         reasonHeadline = `Optimal Upside-to-Runway Match: ${top.game.name} (${top.game.maxWin} Cap)`;
-        primaryWhy = `Targeting a <strong>${goalObj.label}</strong> on a <strong>${runwayObj.label}</strong> bankroll while <strong>${trendObj.label}</strong> makes <strong>${top.game.name}</strong> (${top.game.volatility} volatility, ${top.game.maxWin} max win) the sweet spot—delivering explosive bonus ceiling without outrunning your spin buffer.`;
+        primaryWhy = `Targeting a <strong>${goalObj.label}</strong> on a <strong>${runwayObj.label}</strong> bankroll while <strong>${trendObj.label}</strong> makes <strong>${top.game.name}</strong> (${top.game.volatility} volatility, ${top.game.maxWin} max win) your highest-EV fit—delivering explosive bonus ceiling without outrunning your spin runway.`;
       }
 
-      // Risk warning for #3 Risky Choice
       if (third.game.volatility === "Extreme" && (state.runway === "lt50" || state.runway === "50to150")) {
-        riskWarning = `<strong>Why #3 (${third.game.name}) is risky right now:</strong> Its <em>Extreme</em> volatility often requires 300–600+ spins to realize bonus frequency; on a <strong>${runwayObj.label}</strong> runway, dead-spin variance can deplete your balance before a feature lands.`;
+        riskWarning = `<strong>Why #3 (${third.game.name}) is risky right now:</strong> <em>Extreme</em> volatility slots routinely require 300–600+ spins to realize bonus frequency; on a <strong>${runwayObj.label}</strong> runway, dead-spin variance carries high bust risk before a feature lands.`;
       } else if (third.game.volatility === "Low" && state.goal === "hunt") {
-        riskWarning = `<strong>Why #3 (${third.game.name}) ranks 3rd:</strong> While ultra-safe at ${third.game.rtp.toFixed(2)}% RTP, its <em>Low</em> volatility lacks the spiky bonus distribution you want for a <strong>High-Multiplier Hunt</strong>.`;
+        riskWarning = `<strong>Why #3 (${third.game.name}) ranks 3rd:</strong> Although super-efficient at ${third.game.rtp.toFixed(2)}% RTP, its <em>Low</em> volatility lacks the spiky multiplier distribution required for a <strong>High-Multiplier Hunt</strong>.`;
       } else if (third.game.houseEdge >= 3.5 && state.goal === "wager") {
-        riskWarning = `<strong>Why #3 (${third.game.name}) ranks 3rd:</strong> At a <strong>${third.game.houseEdge.toFixed(2)}% house edge</strong> ($${third.costDollarsPer100.toFixed(2)}/100 spins), it bleeds ${((third.game.houseEdge / Math.max(1, top.game.houseEdge))).toFixed(1)}x faster than #1 during high-volume wagering.`;
+        riskWarning = `<strong>Why #3 (${third.game.name}) ranks 3rd:</strong> At a <strong>${third.game.houseEdge.toFixed(2)}% house edge</strong> ($${third.costDollarsPer100.toFixed(2)} per 100 spins), it bleeds ${(third.game.houseEdge / Math.max(0.5, top.game.houseEdge)).toFixed(1)}x faster than #1 during high-volume wagering.`;
       } else {
         riskWarning = `<strong>Why #3 (${third.game.name}) is a mismatched choice:</strong> Combining <em>${third.game.volatility}</em> volatility (${third.game.houseEdge.toFixed(2)}% edge) with a <strong>${runwayObj.label}</strong> runway and <strong>${trendObj.label}</strong> trend creates sub-optimal risk-adjusted return compared to <strong>${second.game.name}</strong> (#2).`;
       }
@@ -675,22 +748,22 @@
         );
 
         return `
-          <div class="glass-card rounded-2xl p-4 sm:p-5 relative transition-all ${isOpen ? 'ring-2 ring-neon-blue/60 z-30' : 'hover:border-white/20 z-10'}">
-            <!-- Top Slot Header -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 relative transition-all ${isOpen ? 'ring-2 ring-neon-blue/65 z-30' : 'hover:border-white/20 z-10'}">
+            <!-- Slot Header -->
             <div class="flex items-center justify-between gap-2 mb-3">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded-md bg-obsidian-950 border border-white/10 font-mono text-[11px] font-bold text-neon-blue">
                   ${slotLabels[idx]}
                 </span>
-                <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+                <span class="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium">
                   <span class="w-2 h-2 rounded-full ${getProviderDotColor(game.provider)}"></span>
                   ${game.provider}
                 </span>
               </div>
-              <span class="text-[11px] font-mono text-slate-500">Max ${game.maxWin}</span>
+              <span class="text-[11px] font-mono text-slate-400">Max ${game.maxWin}</span>
             </div>
 
-            <!-- Searchable Auto-Complete Input Trigger -->
+            <!-- Auto-Complete Search Input -->
             <div class="relative">
               <div class="relative flex items-center">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -709,7 +782,7 @@
                   type="button"
                   data-slot-toggle="${idx}"
                   class="absolute right-2.5 p-1 text-slate-400 hover:text-neon-blue transition"
-                  aria-label="Toggle game list"
+                  aria-label="Toggle game dropdown"
                 >
                   <svg class="w-4 h-4 transform transition-transform ${isOpen ? 'rotate-180 text-neon-blue' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <polyline points="6 9 12 15 18 9"></polyline>
@@ -717,9 +790,9 @@
                 </button>
               </div>
 
-              <!-- Auto-Complete Dropdown Menu -->
+              <!-- Dropdown Results List -->
               ${isOpen ? `
-                <div class="absolute left-0 right-0 mt-2 bg-obsidian-900 border border-neon-blue/40 rounded-xl shadow-2xl max-h-72 overflow-y-auto z-50 divide-y divide-white/5">
+                <div class="absolute left-0 right-0 mt-2 bg-obsidian-900 border border-neon-blue/45 rounded-xl shadow-2xl max-h-72 overflow-y-auto z-50 divide-y divide-white/5">
                   ${filteredGames.length === 0 ? `
                     <div class="p-4 text-center text-xs text-slate-400">No games matching "${state.searchQueries[idx]}"</div>
                   ` : filteredGames.map(item => {
@@ -732,13 +805,13 @@
                         type="button"
                         data-pick-slot="${idx}"
                         data-pick-id="${item.id}"
-                        class="w-full text-left px-3.5 py-2.5 hover:bg-obsidian-800 transition flex items-center justify-between gap-2 ${isCurrentSlot ? 'bg-neon-blue/10' : ''} ${isOtherSlot ? 'opacity-65' : ''}"
+                        class="w-full text-left px-3.5 py-2.5 hover:bg-obsidian-800 transition flex items-center justify-between gap-2 ${isCurrentSlot ? 'bg-neon-blue/10' : ''} ${isOtherSlot ? 'opacity-75' : ''}"
                       >
                         <div class="min-w-0">
                           <div class="flex items-center gap-1.5">
                             <span class="text-xs sm:text-sm font-semibold text-white truncate">${item.name}</span>
-                            ${isOtherSlot ? `<span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-slate-300">In Slot ${['A','B','C'][alreadyPickedIdx]}</span>` : ''}
-                            ${isCurrentSlot ? `<span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neon-blue/20 text-neon-blue">Active</span>` : ''}
+                            ${isOtherSlot ? `<span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-slate-300 shrink-0">Swap Slot ${['A','B','C'][alreadyPickedIdx]}</span>` : ''}
+                            ${isCurrentSlot ? `<span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neon-blue/20 text-neon-blue shrink-0">Selected</span>` : ''}
                           </div>
                           <div class="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
                             <span>${item.provider}</span>
@@ -756,19 +829,19 @@
               ` : ""}
             </div>
 
-            <!-- Immediate Stat Badges Upon Selection -->
+            <!-- Immediate Stat Badges (RTP, House Edge, Volatility) -->
             <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3.5 border-t border-white/10">
-              <div class="bg-obsidian-950/75 rounded-xl p-2.5 border border-white/5">
+              <div class="bg-obsidian-950/80 rounded-xl p-2.5 border border-white/5">
                 <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">RTP</div>
                 <div class="text-sm sm:text-base font-mono font-bold text-white mt-0.5">${game.rtp.toFixed(2)}%</div>
               </div>
 
-              <div class="bg-obsidian-950/75 rounded-xl p-2.5 border border-white/5">
+              <div class="bg-obsidian-950/80 rounded-xl p-2.5 border border-white/5">
                 <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">House Edge</div>
                 <div class="text-sm sm:text-base font-mono font-bold ${game.houseEdge <= 1.5 ? 'text-neon-blue' : 'text-slate-200'} mt-0.5">${game.houseEdge.toFixed(2)}%</div>
               </div>
 
-              <div class="bg-obsidian-950/75 rounded-xl p-2.5 border border-white/5 flex flex-col justify-between">
+              <div class="bg-obsidian-950/80 rounded-xl p-2.5 border border-white/5 flex flex-col justify-between">
                 <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Volatility</div>
                 <div class="mt-0.5">
                   <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${getVolatilityBadgeClasses(game.volatility)}">
@@ -783,10 +856,10 @@
     }
 
     function renderProfiler() {
-      // Bet Size Pills
+      // Preset Bet Size Pills
       const betGroup = document.getElementById("betSizeGroup");
       betGroup.innerHTML = PROFILER_CONFIG.betSizes.map(size => {
-        const active = state.betSize === size;
+        const active = !state.isCustomBet && Math.abs(state.betSize - size) < 0.001;
         return `
           <button
             type="button"
@@ -801,6 +874,14 @@
           </button>
         `;
       }).join("");
+
+      // Sync custom input styling if active
+      const customInput = document.getElementById("customBetInput");
+      if (state.isCustomBet) {
+        customInput.classList.add("border-neon-blue", "ring-1", "ring-neon-blue/50");
+      } else {
+        customInput.classList.remove("border-neon-blue", "ring-1", "ring-neon-blue/50");
+      }
 
       // Runway Pills
       const runwayGroup = document.getElementById("runwayGroup");
@@ -875,13 +956,11 @@
 
     function renderRankings() {
       const evaluated = state.selectedIds.map(id => evaluateGameForSession(getGameById(id)));
-      // Sort descending by matchScore, tie-break by lower houseEdge
       const ranked = [...evaluated].sort((a, b) => {
         if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
         return a.game.houseEdge - b.game.houseEdge;
       });
 
-      // Update active profile pill summary
       const rLabel = PROFILER_CONFIG.runway.find(r => r.id === state.runway).label;
       const tLabel = PROFILER_CONFIG.trend.find(t => t.id === state.trend).label;
       const gLabel = PROFILER_CONFIG.goal.find(g => g.id === state.goal).label;
@@ -893,21 +972,24 @@
           badgeBg: "bg-neon-blue text-obsidian-950 font-extrabold",
           cardBorder: "neon-border-active",
           scoreColor: "text-neon-blue",
-          barColor: "bg-neon-blue"
+          barColor: "bg-neon-blue",
+          ctaClass: "bg-neon-blue hover:bg-sky-300 text-obsidian-950 font-extrabold shadow-neon-sm"
         },
         {
           rank: "#2 RUNNER UP",
           badgeBg: "bg-slate-200/15 text-slate-200 border border-white/20 font-bold",
           cardBorder: "border-white/15",
           scoreColor: "text-white",
-          barColor: "bg-cyan-400"
+          barColor: "bg-cyan-400",
+          ctaClass: "bg-obsidian-800 hover:bg-obsidian-700 text-white border border-white/15 font-semibold"
         },
         {
           rank: "#3 RISKY CHOICE",
           badgeBg: "bg-rose-500/15 text-rose-300 border border-rose-400/30 font-bold",
           cardBorder: "border-white/10 opacity-95",
           scoreColor: "text-rose-300",
-          barColor: "bg-rose-400"
+          barColor: "bg-rose-400",
+          ctaClass: "bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 border border-white/10 font-semibold"
         }
       ];
 
@@ -915,35 +997,40 @@
       container.innerHTML = ranked.map((item, idx) => {
         const meta = rankMeta[idx];
         const g = item.game;
+        const riskInfo = getVolatilityRiskLabel(g.volatility);
 
         return `
           <article class="glass-card rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 ${meta.cardBorder}">
             <div>
-              <!-- Rank Header & Match Score -->
+              <!-- Rank Badge & Dynamic Match Score -->
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono tracking-wide ${meta.badgeBg}">
                   ${meta.rank}
                 </span>
                 <div class="text-right">
                   <span class="text-2xl sm:text-3xl font-extrabold font-mono ${meta.scoreColor}">${item.matchScore}%</span>
-                  <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold -mt-1">Match Score</span>
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold -mt-1">Match</span>
                 </div>
               </div>
 
-              <!-- Game Identity -->
+              <!-- Game Title, Provider & Volatility Risk Rating -->
               <div class="mb-4">
                 <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">${g.name}</h3>
                 <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                  <span class="text-xs text-slate-400 font-medium">${g.provider}</span>
+                  <span class="text-xs text-slate-300 font-medium">${g.provider}</span>
                   <span class="text-slate-600">•</span>
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getVolatilityBadgeClasses(g.volatility)}">
-                    ${g.volatility} Volatility
+                    ${g.volatility}
                   </span>
                   <span class="text-xs font-mono text-slate-400">Max ${g.maxWin}</span>
                 </div>
+                <div class="mt-2 text-[11px] font-medium ${riskInfo.color} flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span>Risk Rating: ${riskInfo.text}</span>
+                </div>
               </div>
 
-              <!-- Expected House Edge Cost per 100 Spins Callout -->
+              <!-- Expected House Edge Cost per 100 Spins -->
               <div class="bg-obsidian-950/90 border border-white/10 rounded-xl p-3.5 mb-4">
                 <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
                   <span>Expected House Edge Cost / 100 Spins</span>
@@ -952,7 +1039,7 @@
                 <div class="flex items-baseline justify-between gap-2">
                   <div class="text-lg sm:text-xl font-mono font-bold text-white">
                     $${item.costDollarsPer100.toFixed(2)}
-                    <span class="text-xs font-normal text-slate-400">(@ $${state.betSize.toFixed(2)}/spin)</span>
+                    <span class="text-xs font-normal text-slate-400">(@ $${state.betSize.toFixed(2)})</span>
                   </div>
                   <span class="text-xs font-mono font-semibold text-neon-cyan bg-neon-blue/10 px-2 py-0.5 rounded-md">
                     ${item.costUnitsPer100.toFixed(2)}x bet
@@ -960,7 +1047,7 @@
                 </div>
               </div>
 
-              <!-- Breakdown Sub-Meters -->
+              <!-- Sub-Score Breakdown Bars -->
               <div class="space-y-2.5 text-xs">
                 <div>
                   <div class="flex justify-between text-slate-400 mb-1">
@@ -994,15 +1081,28 @@
               </div>
             </div>
 
-            <!-- Footer Game Note -->
-            <p class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-white/10 leading-relaxed">
-              ${g.note}
-            </p>
+            <!-- Game Note + "Play on Chips.gg" Action Button -->
+            <div class="mt-4 pt-3 border-t border-white/10 space-y-3">
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                ${g.note}
+              </p>
+              <button
+                type="button"
+                data-play-game-id="${g.id}"
+                class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-2 active:scale-[0.99] ${meta.ctaClass}"
+              >
+                <span>Play on Chips.gg</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
           </article>
         `;
       }).join("");
 
-      // Render Tactical Breakdown Box
+      // Render Strategy Breakdown Box
       const { reasonHeadline, primaryWhy, riskWarning } = generateTacticalBreakdown(ranked);
       const breakdownBox = document.getElementById("tacticalBreakdownBox");
       breakdownBox.innerHTML = `
@@ -1015,7 +1115,7 @@
           </div>
           <div class="space-y-2 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-neon-blue font-bold">Session Strategy Breakdown</span>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-neon-blue font-bold">CHIPS.GG Strategy Breakdown</span>
               <span class="text-slate-600">•</span>
               <h3 class="text-sm sm:text-base font-bold text-white">${reasonHeadline}</h3>
             </div>
@@ -1032,7 +1132,7 @@
 
     /**
      * ============================================================================
-     * 6. CATALOG MODAL & JSON INSPECTOR
+     * 6. 68-GAME CATALOG MODAL & DEEP-LINK PREVIEW MODAL
      * ============================================================================
      */
     function renderCatalogTable() {
@@ -1091,6 +1191,32 @@
       document.getElementById("rawJsonTextarea").value = JSON.stringify(filtered, null, 2);
     }
 
+    function openPlayPreviewModal(gameId) {
+      const game = getGameById(gameId);
+      const modal = document.getElementById("playPreviewModal");
+      const fullUrl = `https://chips.gg${game.slug}?bet=${state.betSize.toFixed(2)}`;
+
+      document.getElementById("playModalTitle").textContent = `${game.name} (${game.provider})`;
+      document.getElementById("playModalUrl").textContent = fullUrl;
+      document.getElementById("playModalStats").innerHTML = `
+        <div class="bg-obsidian-950 border border-white/10 rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400 uppercase">RTP / Edge</div>
+          <div class="text-xs font-mono font-bold text-neon-blue mt-0.5">${game.rtp.toFixed(2)}% / ${game.houseEdge.toFixed(2)}%</div>
+        </div>
+        <div class="bg-obsidian-950 border border-white/10 rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400 uppercase">Volatility</div>
+          <div class="text-xs font-bold text-white mt-0.5">${game.volatility}</div>
+        </div>
+        <div class="bg-obsidian-950 border border-white/10 rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400 uppercase">Unit Bet</div>
+          <div class="text-xs font-mono font-bold text-emerald-300 mt-0.5">$${state.betSize.toFixed(2)}</div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
     /**
      * ============================================================================
      * 7. EVENT DELEGATION & INTERACTIVITY
@@ -1102,13 +1228,29 @@
       renderRankings();
     }
 
+    function copyTextFallback(text, successMsg) {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Unable to copy automatically");
+      }
+      document.body.removeChild(tempArea);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       updateAll();
       renderCatalogTable();
 
-      // Slot Auto-Complete Input Focus & Typing
       const slotsContainer = document.getElementById("slotsContainer");
 
+      // Slot Auto-Complete Focus
       slotsContainer.addEventListener("focusin", (e) => {
         const input = e.target.closest("[data-slot-input]");
         if (!input) return;
@@ -1117,12 +1259,12 @@
           state.openDropdownSlot = slotIdx;
           state.searchQueries[slotIdx] = "";
           renderSlots();
-          // Re-focus the newly rendered input
           const refreshedInput = slotsContainer.querySelector(`[data-slot-input="${slotIdx}"]`);
           if (refreshedInput) refreshedInput.focus();
         }
       });
 
+      // Slot Auto-Complete Typing
       slotsContainer.addEventListener("input", (e) => {
         const input = e.target.closest("[data-slot-input]");
         if (!input) return;
@@ -1137,6 +1279,7 @@
         }
       });
 
+      // Slot Toggle & Selection (with auto-swap if already in another slot)
       slotsContainer.addEventListener("click", (e) => {
         const toggleBtn = e.target.closest("[data-slot-toggle]");
         if (toggleBtn) {
@@ -1152,7 +1295,6 @@
           const slotIdx = Number(pickBtn.dataset.pickSlot);
           const gameId = pickBtn.dataset.pickId;
 
-          // If game is already in another slot, swap them cleanly so all 3 stay distinct
           const existingIdx = state.selectedIds.indexOf(gameId);
           if (existingIdx !== -1 && existingIdx !== slotIdx) {
             const temp = state.selectedIds[slotIdx];
@@ -1169,7 +1311,7 @@
         }
       });
 
-      // Close dropdown when clicking outside
+      // Close open dropdown when clicking outside
       document.addEventListener("click", (e) => {
         if (!e.target.closest("#slotsContainer") && state.openDropdownSlot !== null) {
           state.openDropdownSlot = null;
@@ -1177,7 +1319,7 @@
         }
       });
 
-      // One-Tap Profiler Event Listeners
+      // Profiler Toggle Pills
       document.getElementById("runwayGroup").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-runway]");
         if (!btn) return;
@@ -1199,11 +1341,29 @@
         updateAll();
       });
 
+      // Unit Bet Preset Pills
       document.getElementById("betSizeGroup").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-bet-size]");
         if (!btn) return;
         state.betSize = Number(btn.dataset.betSize);
+        state.isCustomBet = false;
+        document.getElementById("customBetInput").value = "";
         updateAll();
+      });
+
+      // Custom Unit Bet Input
+      document.getElementById("customBetInput").addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val > 0) {
+          state.betSize = Math.min(10000, val);
+          state.isCustomBet = true;
+          renderProfiler();
+          renderRankings();
+        } else if (e.target.value === "") {
+          state.betSize = 1.00;
+          state.isCustomBet = false;
+          updateAll();
+        }
       });
 
       // Randomize 3 Distinct Games
@@ -1224,12 +1384,12 @@
         btn.addEventListener("click", () => {
           const preset = btn.dataset.preset;
           if (preset === "balanced") {
-            state.selectedIds = ["chips-dice", "hack-wanted", "nlc-mental"];
+            state.selectedIds = ["chips-limbo", "hack-wanted", "nlc-mental"];
           } else if (preset === "wager") {
-            state.selectedIds = ["chips-blackjack", "prag-catfather", "chips-plinko"];
+            state.selectedIds = ["chips-blackjack", "chips-dice", "hack-beamboys"];
             state.goal = "wager";
           } else if (preset === "maxwin") {
-            state.selectedIds = ["prag-gates1000", "hack-chaoscrew2", "nlc-sanquentin2"];
+            state.selectedIds = ["prag-gates1000", "hack-chaoscrew2", "nlc-tombstone"];
             state.goal = "hunt";
           }
           state.openDropdownSlot = null;
@@ -1238,7 +1398,34 @@
         });
       });
 
-      // Catalog Modal Open / Close / Filter / Copy
+      // "Play on Chips.gg" Deep-Link Button
+      document.getElementById("rankingCardsContainer").addEventListener("click", (e) => {
+        const playBtn = e.target.closest("[data-play-game-id]");
+        if (!playBtn) return;
+        openPlayPreviewModal(playBtn.dataset.playGameId);
+      });
+
+      const playModal = document.getElementById("playPreviewModal");
+      document.getElementById("closePlayModalBtn").addEventListener("click", () => {
+        playModal.classList.add("hidden");
+        playModal.classList.remove("flex");
+      });
+      document.getElementById("confirmPlayModalBtn").addEventListener("click", () => {
+        playModal.classList.add("hidden");
+        playModal.classList.remove("flex");
+      });
+      playModal.addEventListener("click", (e) => {
+        if (e.target === playModal) {
+          playModal.classList.add("hidden");
+          playModal.classList.remove("flex");
+        }
+      });
+      document.getElementById("copySlugBtn").addEventListener("click", () => {
+        const urlText = document.getElementById("playModalUrl").textContent;
+        copyTextFallback(urlText, "Copied Chips.gg game route URL");
+      });
+
+      // 68-Game Catalog Modal Controls
       const catalogModal = document.getElementById("catalogModal");
       document.getElementById("openCatalogBtn").addEventListener("click", () => {
         catalogModal.classList.remove("hidden");
@@ -1262,7 +1449,7 @@
       document.getElementById("catalogProviderFilter").addEventListener("change", renderCatalogTable);
       document.getElementById("catalogVolFilter").addEventListener("change", renderCatalogTable);
 
-      // Switch between Table View and Raw JSON View
+      // Table vs Raw JSON View Toggle
       const viewTableBtn = document.getElementById("viewTableBtn");
       const viewJsonBtn = document.getElementById("viewJsonBtn");
       const tableWrapper = document.getElementById("catalogTableWrapper");
@@ -1282,7 +1469,7 @@
         viewTableBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
       });
 
-      // Assign game directly from Catalog Modal into Slot A/B/C
+      // Assign game directly from Catalog Table into Slot A/B/C
       document.getElementById("catalogTableBody").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-load-catalog-id]");
         if (!btn) return;
@@ -1301,25 +1488,13 @@
         showToast(`Loaded ${getGameById(gameId).name} into Slot ${['A','B','C'][slotIdx]}`);
       });
 
-      // One-Click Copy JSON (using execCommand fallback for iFrame safety)
+      // Copy Full 68-Game JSON
       document.getElementById("copyJsonBtn").addEventListener("click", () => {
         const jsonString = JSON.stringify(GAME_CATALOG, null, 2);
-        const tempArea = document.createElement("textarea");
-        tempArea.value = jsonString;
-        tempArea.style.position = "fixed";
-        tempArea.style.opacity = "0";
-        document.body.appendChild(tempArea);
-        tempArea.select();
-        try {
-          document.execCommand("copy");
-          const label = document.getElementById("copyJsonText");
-          label.textContent = "Copied 68 Games!";
-          showToast("Copied full 68-game JSON catalog to clipboard");
-          setTimeout(() => { label.textContent = "Copy JSON"; }, 2000);
-        } catch (err) {
-          showToast("Unable to copy automatically—use Raw JSON view");
-        }
-        document.body.removeChild(tempArea);
+        copyTextFallback(jsonString, "Copied full 68-game JSON catalog to clipboard");
+        const label = document.getElementById("copyJsonText");
+        label.textContent = "Copied 68 Games!";
+        setTimeout(() => { label.textContent = "Copy JSON"; }, 2000);
       });
     });
   </script>
